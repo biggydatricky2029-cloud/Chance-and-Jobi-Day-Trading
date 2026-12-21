@@ -54,6 +54,7 @@ export async function gradeAll() {
   const active = log.filter(isActive);
   if (!active.length) return;
   const byKey = new Map();
+  const failed = [];
   await mapLimit(active, 3, async (idea) => {
     try {
       const crypto = idea.asset === 'crypto';
@@ -62,9 +63,10 @@ export async function gradeAll() {
         : stockContext(await alpaca.fiveMinuteBars(idea.symbol, idea.signalAt - FIVE_MIN)).bars;
       byKey.set(idea.key, grade(idea, bars, crypto ? HOUR : FIVE_MIN));
     } catch (err) {
-      mark('Grading ideas', err);
+      failed.push(err);
     }
   });
+  mark('Grading ideas', failed.length > active.length / 2 ? failed[0] : null);
   log = log.map((x) => byKey.get(x.key) ?? x);
   save();
 }

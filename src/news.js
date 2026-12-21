@@ -59,7 +59,8 @@ export async function refreshNews() {
 
 const asWireItem = (n) => ({ ...n, topic: n.symbols.some((s) => /USD$/.test(s)) ? 'crypto' : 'stocks', symbols: n.symbols.map((s) => s.replace(/USD$/, '')) });
 
-function merge(fresh) {
+/** Adds new items, drops old and duplicate ones. Exported for tests. */
+export function merge(fresh) {
   const byId = new Map(items.map((n) => [n.id, n]));
   for (const n of fresh) byId.set(n.id, { ...n, tone: toneOf(n.title) });
   const cutoff = Date.now() - 3 * 864e5;

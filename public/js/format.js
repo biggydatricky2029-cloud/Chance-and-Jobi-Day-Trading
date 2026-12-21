@@ -2,6 +2,7 @@ const US = 'en-US';
 const nf = (opt) => new Intl.NumberFormat(US, opt);
 const usd = nf({ style: 'currency', currency: 'USD' });
 const usd0 = nf({ style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const usd4 = nf({ style: 'currency', currency: 'USD', maximumFractionDigits: 4 });
 const compact = nf({ notation: 'compact', maximumFractionDigits: 1 });
 const plain = nf({});
 const sig = nf({ maximumSignificantDigits: 6 });
@@ -10,7 +11,8 @@ const none = (x) => x === null || x === undefined || !Number.isFinite(x);
 export function price(x) {
   if (none(x)) return '–';
   const a = Math.abs(x);
-  if (a >= 1 || a === 0) return usd.format(x);
+  if (a >= 10 || a === 0) return usd.format(x);
+  if (a >= 1) return usd4.format(x); // cents are too coarse for a $2 coin
   return `$${x.toFixed(Math.min(12, 3 - Math.floor(Math.log10(a))))}`;
 }
 export const money = (x) => (none(x) ? '–' : (Math.abs(x) < 100 ? usd : usd0).format(x));

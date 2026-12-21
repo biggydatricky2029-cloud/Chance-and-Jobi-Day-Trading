@@ -56,13 +56,13 @@ function connect({ stocks, ai }) {
     h('ol', {},
       h('li', {}, 'Make a free account at ', outside('https://alpaca.markets', 'alpaca.markets'), '. You do not need to deposit money.'),
       h('li', {}, 'Switch to the paper trading account and choose "Generate" under API Keys.'),
-      h('li', {}, 'Open the file called .env in this site\'s folder and paste in both values:', env('ALPACA_KEY_ID=your key\nALPACA_SECRET_KEY=your secret')),
+      h('li', {}, 'Open the .env file in this site\'s folder (the README shows how to make it) and paste in both values:', env('ALPACA_KEY_ID=your key\nALPACA_SECRET_KEY=your secret')),
       h('li', {}, 'Stop the site and start it again.')));
   const aiSteps = h('div', {},
     h('ol', {},
       h('li', {}, 'Sign up at ', outside('https://platform.claude.com', 'platform.claude.com'), ' and add a little credit. Chats are billed by use.'),
       h('li', {}, 'Create an API key there.'),
-      h('li', {}, 'Put it in the .env file:', env('ANTHROPIC_API_KEY=your key')),
+      h('li', {}, 'Put it in the same .env file:', env('ANTHROPIC_API_KEY=your key')),
       h('li', {}, 'Stop the site and start it again.')));
   const card = (name, on, onText, steps) => h('div', { class: 'conn' }, h('h3', {}, name), on ? h('p', {}, `✓ ${onText}`) : h('div', {}, h('p', {}, '✕ Not connected'), steps));
   return h('section', {}, h('h2', {}, 'Connections'), h('p', {}, 'Keys are like passwords. They stay in the .env file on the computer running this site. Never paste them into the chat or send them to anyone.'),

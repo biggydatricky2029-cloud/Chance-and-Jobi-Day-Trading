@@ -34,6 +34,7 @@ export const tools = [
     const p = getPlan();
     return {
       updated: p.generatedAt && when(p.generatedAt), market: p.status.label, call: p.call, ideas: p.ideas.map(idea),
+      openingSetup: p.opening && { name: 'Opening range breakout', verdict: p.opening.verdict, record: record(p.opening.record) ?? 'not measured yet' },
       openingWatchlist: p.watchlist.map((w) => ({ symbol: w.symbol, name: w.name, price: w.price, changePct: pct(w.change), stopDistance: w.stopDistance, news: w.news.map((n) => n.title) })),
       scanned: p.scanned, stocksConnected: p.stocksConnected, scheduledReports: p.events.map((e) => ({ ...e, time: when(e.time) })),
       allSetups: p.setups.map((s) => ({ name: s.name, asset: s.asset, verdict: s.verdict, record: record(s.record) ?? 'not measured yet' })),

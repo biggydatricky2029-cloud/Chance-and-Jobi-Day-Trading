@@ -168,7 +168,7 @@ summary { cursor: pointer; font-weight: 500; color: var(--accent); width: fit-co
 .events li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0 1rem; padding: 0.55rem 0; border-top: 1px solid var(--line); }
 .events time { grid-row: span 2; color: var(--ink-2); }
 .events span { font-size: 0.875rem; color: var(--ink-2); }
-.split .events li { grid-template-columns: 5.5rem minmax(0, 1fr); }
+.split .events li { grid-template-columns: 7rem minmax(0, 1fr); }
 section > button { justify-self: start; }
 
 /* ------------------------------------------------------------ tables */
@@ -270,6 +270,13 @@ pre { background: var(--wash); border: 1px solid var(--line); border-radius: 5px
 
 @media (prefers-reduced-motion: reduce) { .working::after { animation: none !important; } }
 
+/* On a wide screen the bar, prices and coach stay put while the page scrolls. */
+@media (min-width: 1240px) {
+  .top { position: sticky; top: 0; z-index: 11; }
+  .tape { position: sticky; top: 3.5rem; z-index: 10; }
+  .chat { top: 6.1rem; height: calc(100vh - 6.1rem); height: calc(100dvh - 6.1rem); }
+}
+
 /* ------------------------------------------------------------ smaller screens */
 @media (max-width: 1239px) {
   .frame { grid-template-columns: minmax(0, 1fr); }
@@ -281,8 +288,9 @@ pre { background: var(--wash); border: 1px solid var(--line); border-radius: 5px
 @media (max-width: 1000px) {
   .top { flex-wrap: wrap; height: auto; gap: 0.6rem 1rem; padding: 0.7rem 1rem; }
   .brand { margin-right: auto; }
-  .search { order: 5; flex: 1 0 100%; }
-  .results { width: 100%; }
+  .search { order: 5; flex: 1 1 calc(100% - 10rem); }
+  .open-chat { order: 6; }
+  .results { width: calc(100vw - 2rem); right: auto; left: 0; }
   .nav { position: fixed; z-index: 12; inset: auto 0 0; background: var(--bar); justify-content: space-around; padding-bottom: env(safe-area-inset-bottom); }
   .nav a { padding: 0.9rem 0.4rem; font-size: 0.9375rem; }
   .nav a[aria-current] { box-shadow: inset 0 3px #fff; }
@@ -293,7 +301,6 @@ pre { background: var(--wash); border: 1px solid var(--line); border-radius: 5px
 }
 @media (max-width: 640px) {
   .brand { font-size: 1rem; }
-  .open-chat { padding: 0.35rem 0.7rem; }
   .ticket { grid-template-columns: minmax(0, 1fr); mask: none; }
   .stub { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-right: 0; border-bottom: 2px dashed var(--line); padding: 1rem 1.1rem; }
   .stub .stamp { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; }

@@ -31,17 +31,17 @@ export default async function record(root, _args, signal) {
     root.append(groups('By verdict', t.byVerdict.map((g) => ({ ...g, key: STAMP[g.key].word }))), groups('By setup', t.bySetup));
   }
 
-  if (t.active.length) root.append(section('Running now', ['Idea', 'Published', 'Entry', 'Stop', 'Target', 'State'], t.active.map((x) => [name(x), clock(x.publishedAt), price(x.entry), price(x.stop), x.target ? price(x.target) : 'none', x.status === 'open' ? 'In the trade' : 'Waiting to fill'])));
-  if (t.recent.length) root.append(section('Finished', ['Idea', 'Closed', 'Entry', 'Exit', 'How it ended', 'Result'], t.recent.map((x) => [name(x), clock(x.closedAt), price(x.fill), price(x.exit), ENDED[x.status] ?? x.status, signedR(x.netR)])));
-
   root.append(section('How each setup did in testing', ['Setup', 'Tests', 'Won', 'Before costs', 'After costs', 'Verdict'], plan.setups.map((s) => [
     h('span', {}, h('b', {}, s.name), h('small', {}, s.asset === 'crypto' ? 'Crypto' : 'Stocks')),
     s.record?.n ? count(s.record.n) : 'Not yet',
     s.record?.n ? percent(s.record.winRate, 0) : '–',
     s.record?.n ? signedR(s.record.grossR) : '–',
-    s.record?.n ? `${signedR(s.record.avgR)} ± ${s.record.margin.toFixed(2)}` : '–',
+    s.record?.n ? `${signedR(s.record.avgR)} ± ${s.record.margin?.toFixed(2) ?? '?'}` : '–',
     STAMP[s.verdict].word,
   ]), h('p', {}, 'Replayed on about a year of real prices for crypto and the last few months for stocks, always with your own costs taken off. "Trade" needs at least 100 tests and a profit bigger than luck would explain. ', h('a', { href: '#/learn/how-this-site-works' }, 'How the testing works'))));
+
+  if (t.active.length) root.append(section('Running now', ['Idea', 'Published', 'Entry', 'Stop', 'Target', 'State'], t.active.map((x) => [name(x), clock(x.publishedAt), price(x.entry), price(x.stop), x.target ? price(x.target) : 'none', x.status === 'open' ? 'In the trade' : 'Waiting to fill'])));
+  if (t.recent.length) root.append(section('Finished', ['Idea', 'Closed', 'Entry', 'Exit', 'How it ended', 'Result'], t.recent.map((x) => [name(x), clock(x.closedAt), price(x.fill), price(x.exit), ENDED[x.status] ?? x.status, signedR(x.netR)])));
 }
 
 const stat = (label, value, note) => h('div', {}, h('dt', {}, label), h('dd', {}, value, note && h('small', {}, note)));

@@ -40,7 +40,7 @@ export default async function asset(root, [kind, id], signal) {
     if (d.bars.length) {
       if (!chart) {
         const size = d.barSize === '1 hour' ? 'hour' : 'five minutes';
-        swap(chartBox, plot, readout, h('p', { class: 'hint' }, `Each bar is one ${size === 'hour' ? 'hour' : 'five-minute stretch'}. Hollow bars closed higher, solid bars closed lower.${r.asset === 'stock' ? ' Prices are from the full market up to 15 minutes ago, then from the IEX exchange.' : ''}`));
+        swap(chartBox, plot, readout, h('p', { class: 'hint' }, `Each bar is one ${size === 'hour' ? 'hour' : 'five-minute stretch'}. Hollow bars closed higher, solid bars closed lower.${r.asset === 'stock' ? ' The last 15 minutes come from one exchange (IEX), so their volume bars look small.' : ''}`));
         chart = candles(plot, readout, signal);
       }
       chart.update(d.bars, levelLines());

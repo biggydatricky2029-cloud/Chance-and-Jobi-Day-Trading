@@ -206,11 +206,15 @@ app.use((err, req, res, next) => {
 const MIN = 60_000;
 /** Run `job` now and then again `gap` after each run finishes. `gap` may be a function. */
 function every(gap, job, name) {
+  let failing = false;
   const run = async () => {
     try {
       await job();
+      if (failing) market.mark(name);
+      failing = false;
     } catch (err) {
       market.mark(name, err);
+      failing = true;
     }
     setTimeout(run, typeof gap === 'function' ? gap() : gap);
   };
@@ -220,21 +224,23 @@ function every(gap, job, name) {
 /** Just after the next hour (or 5-minute bar) closes, so a scan always sees finished bars. */
 const untilNext = (size, delay) => () => size - (Date.now() % size) + delay;
 
-async function startCrypto() {
-  await market.refreshProducts();
+/** Lists that change rarely: hourly, but every minute until the first one arrives. */
+const hourlyOnce = (loaded) => () => (loaded() ? 60 * MIN : MIN);
+const hasLiveCoins = () => [...market.crypto.values()].some((c) => c.live);
+
+async function startCrypto(ready) {
+  await every(hourlyOnce(hasLiveCoins), market.refreshProducts, 'Coinbase products');
   await Promise.all([every(15_000, market.refreshCoinbase, 'Coinbase'), every(5 * MIN, market.refreshCoins, 'CoinPaprika')]);
-  setInterval(market.refreshProducts, 60 * MIN);
-  await every(untilNext(60 * MIN, 20_000), scanCrypto, 'Crypto scan');
+  ready();
+  await every(() => (hasLiveCoins() && market.health['Coinbase candles']?.ok !== false ? untilNext(60 * MIN, 20_000)() : MIN / 2), scanCrypto, 'Crypto scan');
 }
 
 async function startStocks() {
   if (!hasStocks()) return;
-  await market.refreshUniverse();
-  await market.refreshDaily();
-  setInterval(async () => {
+  await every(hourlyOnce(market.stockListLoaded), async () => {
     await market.refreshUniverse();
     await market.refreshDaily();
-  }, 60 * MIN);
+  }, 'Alpaca stock list');
   const active = () => marketStatus().phase !== 'closed';
   await every(() => (active() ? MIN : 10 * MIN), market.refreshStocks, 'Alpaca prices');
   await every(() => (isOpen(marketStatus()) ? untilNext(5 * MIN, 20_000)() : 10 * MIN), scanStocks, 'Stock scan');
@@ -248,9 +254,13 @@ app.listen(config.port, config.host, (err) => {
   console.log(`\n  Trading desk running at http://${LOCAL ? 'localhost' : config.host}:${config.port}`);
   console.log(`  Crypto: on   Stocks: ${hasStocks() ? 'on' : 'off (add Alpaca keys)'}   AI coach: ${hasAi() ? 'on' : 'off (add Anthropic key)'}\n`);
 
-  startCrypto().catch((e) => market.mark('Coinbase', e));
+  // Headlines are matched to coins by name, so give the coin list a few seconds to arrive.
+  const coinsLoaded = new Promise((ready) => {
+    startCrypto(ready).catch((e) => market.mark('Coinbase', e));
+    setTimeout(ready, 10_000);
+  });
   startStocks().catch((e) => market.mark('Alpaca prices', e));
-  every(3 * MIN, news.refreshNews, 'News');
+  coinsLoaded.then(() => every(5 * MIN, news.refreshNews, 'News'));
   every(() => (marketStatus().phase === 'closed' ? 15 * MIN : MIN), news.refreshHalts, 'Trading halts');
   every(60 * MIN, news.refreshCalendar, 'Economic calendar');
   setTimeout(() => every(10 * MIN, gradeAll, 'Grading ideas'), 30_000);

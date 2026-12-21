@@ -62,6 +62,10 @@ export async function startFakeAnthropic(script) {
     const fail = (status, type, message) => send(status, { type: 'error', error: { type, message } });
     if (req.headers.authorization !== 'Bearer test-anthropic-key') return fail(401, 'authentication_error', 'invalid api key');
 
+    if (url.pathname === '/v1/messages') {
+      const text = JSON.stringify(server.onMessages(body));
+      return send(200, { id: id('msg'), type: 'message', role: 'assistant', model: body.model, content: [{ type: 'text', text }], stop_reason: 'end_turn', stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } });
+    }
     const [, , kind, one, sub, last] = url.pathname.split('/');
     if (kind === 'environments' || kind === 'agents') {
       const list = kind === 'agents' ? agents : environments;
@@ -105,5 +109,6 @@ export async function startFakeAnthropic(script) {
     return fail(404, 'not_found_error', 'not found');
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  return { url: `http://127.0.0.1:${server.address().port}`, seen, sessions, agents, environments, close: () => { server.closeAllConnections(); server.close(); } };
+  server.onMessages = () => ({});
+  return { server, url: `http://127.0.0.1:${server.address().port}`, seen, sessions, agents, environments, close: () => { server.closeAllConnections(); server.close(); } };
 }

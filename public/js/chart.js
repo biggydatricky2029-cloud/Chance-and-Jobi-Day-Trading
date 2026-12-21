@@ -55,7 +55,7 @@ export function candles(el, readout, signal) {
       wanted = levels;
       drawLines();
       say(bars.at(-1));
-      if (first) chart.timeScale().setVisibleLogicalRange({ from: bars.length - 120, to: bars.length + 4 });
+      if (first) chart.timeScale().setVisibleLogicalRange({ from: bars.length - Math.min(120, Math.floor(el.clientWidth / 7)), to: bars.length + 4 });
     },
   };
 }

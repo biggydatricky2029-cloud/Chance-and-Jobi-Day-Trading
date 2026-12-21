@@ -46,12 +46,20 @@ const base = (row, f) => ({
   ...f.order,
 });
 
+/** One symbol failing is normal. Most of them failing means the feed is down, and the last good scan should stand. */
+function feedDown(feed, failed, pool) {
+  const down = failed.length > pool.length / 2;
+  market.mark(feed, down ? failed[0] : null);
+  return down;
+}
+
 export async function scanCrypto(now = Date.now()) {
   const pool = [...market.crypto.values()]
     .filter((c) => c.live && !c.pegged && c.dollarVolume >= 1_000_000)
     .sort((a, b) => b.dollarVolume - a.dollarVolume)
     .slice(0, 50);
   if (!pool.length) return;
+  const failed = [];
   const found = await mapLimit(pool, 6, async (row) => {
     try {
       const bars = await market.coinBars(row.id);
@@ -60,10 +68,11 @@ export async function scanCrypto(now = Date.now()) {
       if (row.id === 'BTC-USD') state.btcTrendUp = ctx.ema20.at(-1) > ctx.ema50.at(-1);
       return waitingOrders(CRYPTO_SETUPS, ctx, HOUR, 6, now).map((f) => base(row, f));
     } catch (err) {
-      market.mark('Coinbase candles', err);
+      failed.push(err);
       return [];
     }
   });
+  if (feedDown('Coinbase candles', failed, pool)) return;
   state.crypto = { at: now, raw: found.flat() };
   state.scanned.crypto = pool.length;
   publish();
@@ -87,16 +96,18 @@ export async function scanStocks(now = Date.now()) {
     state.stock = { at: now, raw: [] };
     return;
   }
+  const failed = [];
   const found = await mapLimit(pool, 3, async (row) => {
     try {
       const ctx = stockContext(await market.stockBars(row.symbol));
       if (ctx.days.at(-1)?.date !== status.date) return [];
       return waitingOrders(STOCK_SETUPS, ctx, FIVE_MIN, 24, now).map((f) => base(row, f));
     } catch (err) {
-      market.mark('Alpaca bars', err);
+      failed.push(err);
       return [];
     }
   });
+  if (feedDown('Alpaca bars', failed, pool)) return;
   state.stock = { at: now, raw: found.flat() };
   state.scanned.stock = pool.length;
   publish();
@@ -189,13 +200,17 @@ export function getPlan() {
   ideas.sort((a, b) => RANK[a.verdict] - RANK[b.verdict] || passed(b) - passed(a) || a.costInR - b.costInR);
 
   const count = (v) => ideas.filter((x) => x.verdict === v).length;
+  const watchlist = hasStocks() && !isOpen(status) ? openingWatchlist(status) : [];
+  const openingRecord = recordFor('stock-orb', settings.stockCost);
+  const opening = watchlist.length ? { verdict: verdict(openingRecord), record: openingRecord } : null;
   return {
     generatedAt: Math.max(state.crypto.at, state.stock.at) || null,
     status,
-    call: overall(ideas, count),
+    call: overall(ideas, count, status, opening),
     counts: { trade: count('trade'), paper: count('paper'), skip: count('skip') },
     ideas: ideas.slice(0, 15),
-    watchlist: hasStocks() && !isOpen(status) ? openingWatchlist(status) : [],
+    watchlist,
+    opening,
     scanned: { ...state.scanned, stocksFollowed: market.stocks.size, coinsFollowed: market.crypto.size },
     stocksConnected: hasStocks(),
     events: news.upcomingEvents(30),
@@ -207,14 +222,17 @@ export function getPlan() {
   };
 }
 
-function overall(ideas, count) {
-  if (!state.crypto.at && !state.stock.at) return { action: 'loading', title: 'Scanning the market', detail: 'The first scan takes about a minute.' };
-  if (!ideas.length) return { action: 'wait', title: 'Nothing to trade right now', detail: 'No setup is forming on anything liquid enough to trade. Doing nothing is the plan until one does.' };
+function overall(ideas, count, status, opening) {
+  const waiting = !state.crypto.at || (hasStocks() && isOpen(status) && !state.stock.at);
+  if (!ideas.length && waiting && (market.health.Coinbase?.ok === false || market.health['Coinbase candles']?.ok === false)) return { action: 'loading', title: 'Prices are not coming in', detail: 'Coinbase is not answering, so there is nothing to scan. The site keeps trying. Check your internet connection if this lasts.' };
+  if (!ideas.length && waiting) return { action: 'loading', title: 'Scanning the market', detail: 'The first scan takes about a minute.' };
   if (count('trade')) {
     const n = count('trade');
-    return { action: 'trade', title: `${n} ${n === 1 ? 'idea has' : 'ideas have'} a proven setup`, detail: 'These setups made money after your costs over the test period, by more than luck would explain. Losses are still normal: risk the same small amount on each.' };
+    return { action: 'trade', title: `${n} ${n === 1 ? 'idea' : 'ideas'} passed testing`, detail: 'These setups made money after your costs over the test period, by more than luck would explain. That is no promise for today. Plenty of them still lose, so risk the same small amount on each.' };
   }
-  if (count('paper')) return { action: 'paper', title: 'Practice today, keep your money out', detail: 'Setups are forming, but none has proven it makes money after your costs. Trade these on paper and let the track record decide.' };
+  if (opening?.verdict === 'trade') return { action: 'prepare', title: 'Wait for the open', detail: 'The opening range breakout made money after your costs in testing, by more than luck would explain. The stocks to watch are below. Nothing else is worth a trade before then.' };
+  if (count('paper') || opening?.verdict === 'paper') return { action: 'paper', title: 'Practice today, keep your money out', detail: 'There are setups to work with, but none has shown yet that it makes money after your costs. Trade them on paper and let the record decide.' };
+  if (!ideas.length) return { action: 'wait', title: 'Nothing to trade right now', detail: 'No setup is forming on anything liquid enough to trade. Doing nothing is the plan until one does.' };
   return { action: 'skip', title: 'Stand aside today', detail: 'Every setup on the board has lost money after your costs when tested on real prices. The ideas are listed so you can see why, and so the track record can keep checking.' };
 }
 

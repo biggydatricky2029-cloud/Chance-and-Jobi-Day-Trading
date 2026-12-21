@@ -14,7 +14,7 @@
 3. **Check the record.** The setup's results over the test period are pulled up and **your trading costs are taken off**.
 4. **Give a verdict.**
    - **Trade:** made money after costs by more than the margin of error, over at least 100 trades
-   - **Paper trade:** no proof either way
+   - **Practice:** no proof either way, so paper trade it
    - **Skip:** lost money after costs
 5. **Run the checks:** market direction, volume, news, costs, easy exit. These are common sense, not proven predictors, and are only used to put ideas in order.
 

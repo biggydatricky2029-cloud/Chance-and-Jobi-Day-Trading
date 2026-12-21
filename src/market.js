@@ -15,7 +15,8 @@ export const stocks = new Map(); // symbol -> row
 export const health = {}; // feed -> { ok, at, error }
 
 export function mark(feed, error = null) {
-  health[feed] = error ? { ...health[feed], ok: false, error: error.message ?? String(error) } : { ok: true, at: Date.now(), error: null };
+  const reason = error && String(error.message ?? error).split('\n')[0].slice(0, 200);
+  health[feed] = error ? { ...health[feed], ok: false, error: reason } : { ok: true, at: Date.now(), error: null };
   if (error) console.warn(`[${feed}] ${health[feed].error}`);
 }
 
@@ -283,4 +284,5 @@ export const tradeSession = () => {
   return session(tradeDate) ?? nextSession(tradeDate);
 };
 
+export const stockListLoaded = () => dailyDate !== null;
 export const stocksReady = () => hasStocks() && stocks.size > 0;

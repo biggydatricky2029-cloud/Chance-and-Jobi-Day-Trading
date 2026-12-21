@@ -48,9 +48,9 @@ function sessionBars(symbol, date, busy) {
   let price = open;
   for (let i = 0; i < n; i++) {
     let step = (r() - 0.5) * range * 0.28;
-    if (busy && COILED.has(symbol) && i < 18) step = i === 0 ? range * 0.1 : (r() - 0.5) * range * 0.02 - (price > open + range * 0.05 ? range * 0.02 : 0);
+    if (busy && COILED.has(symbol) && i < 18) step = i === 0 ? range * 0.1 : i === 1 ? -range * 0.06 : (r() - 0.5) * range * 0.008;
     const c = Math.max(0.2, price + step);
-    const wick = range * 0.05;
+    const wick = range * (busy && COILED.has(symbol) && i < 18 ? (i ? 0 : 0.01) : 0.05);
     const share = 0.6 + 2.4 * (2 * Math.abs(i / (n - 1) - 0.5)) ** 3;
     bars.push({ t: t + i * FIVE, o: price, h: Math.max(price, c) + r() * wick, l: Math.min(price, c) - r() * wick, c, v: Math.round((dayVolume / n) * share) });
     price = c;

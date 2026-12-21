@@ -214,7 +214,7 @@ function overall(ideas, count) {
     const n = count('trade');
     return { action: 'trade', title: `${n} ${n === 1 ? 'idea has' : 'ideas have'} a proven setup`, detail: 'These setups made money after your costs over the test period, by more than luck would explain. Losses are still normal: risk the same small amount on each.' };
   }
-  if (count('paper')) return { action: 'paper', title: 'Practise today, keep your money out', detail: 'Setups are forming, but none has proven it makes money after your costs. Trade these on paper and let the track record decide.' };
+  if (count('paper')) return { action: 'paper', title: 'Practice today, keep your money out', detail: 'Setups are forming, but none has proven it makes money after your costs. Trade these on paper and let the track record decide.' };
   return { action: 'skip', title: 'Stand aside today', detail: 'Every setup on the board has lost money after your costs when tested on real prices. The ideas are listed so you can see why, and so the track record can keep checking.' };
 }
 

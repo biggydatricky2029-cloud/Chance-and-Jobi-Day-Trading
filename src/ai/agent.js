@@ -135,12 +135,19 @@ const isRetryable = (err) => !(err instanceof Anthropic.APIError) || err instanc
 async function turn(sessionId, text, context, emit) {
   const { events } = anthropic().beta.sessions;
   const seen = new Set();
+  const calls = new Map(); // tool calls we have seen, by event id
   const answered = new Set();
   let messageId = null;
   let failure = null;
   let failures = 0;
 
-  const answer = async (call) => {
+  const answer = (call) => {
+    if (answered.has(call.id)) return;
+    answered.add(call.id);
+    emit({ type: 'tool', text: label(call.name, call.input) });
+    respond(call).catch((err) => console.error('[chat] could not return a tool result', err));
+  };
+  const respond = async (call) => {
     let content;
     let is_error = false;
     try {
@@ -176,11 +183,9 @@ async function turn(sessionId, text, context, emit) {
         emit({ type: 'tool', text: label(e.name, e.input) });
         return false;
       case 'agent.custom_tool_use':
-        if (e.evaluated_permission === 'allow' && !answered.has(e.id)) {
-          answered.add(e.id);
-          emit({ type: 'tool', text: label(e.name, e.input) });
-          answer(e).catch((err) => console.error('[chat] could not return a tool result', err));
-        }
+        // "allow" means run it now. With no decision shown, wait for the idle event below to ask for it.
+        calls.set(e.id, e);
+        if (e.evaluated_permission === 'allow') answer(e);
         return false;
       case 'session.error':
         failure = e.error.message;
@@ -190,7 +195,10 @@ async function turn(sessionId, text, context, emit) {
         return true;
       case 'session.status_idle': {
         const why = e.stop_reason.type;
-        if (why === 'requires_action') return false;
+        if (why === 'requires_action') {
+          for (const id of e.stop_reason.event_ids) if (calls.has(id)) answer(calls.get(id));
+          return false;
+        }
         if (why === 'budget_reached') emit({ type: 'error', text: `This chat reached its $${config.ai.chatBudgetUsd} spending limit. Start a new chat to keep going, or raise AI_CHAT_BUDGET_USD in .env.` });
         else if (why === 'refusal') emit({ type: 'error', text: "The AI declined to answer that. Try asking it another way." });
         else if (why !== 'end_turn') emit({ type: 'error', text: `The AI stopped early${failure ? `: ${failure}` : ''}. Ask again in a moment.` });

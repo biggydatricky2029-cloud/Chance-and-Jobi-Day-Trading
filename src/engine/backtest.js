@@ -49,7 +49,7 @@ export const MIN_TRADES = 100;
 /**
  * What the record supports doing.
  *  trade: made money after costs by more than the margin of error
- *  paper: not enough evidence either way; practise it, don't fund it
+ *  paper: not enough evidence either way; practice it, don't fund it
  *  skip:  lost money after costs
  */
 export function verdict(stats) {

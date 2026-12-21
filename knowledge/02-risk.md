@@ -45,7 +45,7 @@ Losing streaks are normal. With a 45% win rate, a run of 8 losses in a row somew
 - **Per trade:** risk 0.25% to 1%. Use the low end until you have 100 graded trades.
 - **Per day:** stop at -2R to -3R. Close the platform. The worst days come from trying to win it back.
 - **At once:** no more than two or three open trades, and treat coins that move together as one trade. Five long altcoin positions are one big bet on Bitcoin.
-- **Stops:** place the stop order the moment you are filled. Move it only in your favour.
+- **Stops:** place the stop order the moment you are filled. Move it only in your favor.
 - **Never add to a loser.** Averaging down turns a planned small loss into an unplanned large one.
 - **Borrowing:** margin multiplies losses exactly as much as gains.
 

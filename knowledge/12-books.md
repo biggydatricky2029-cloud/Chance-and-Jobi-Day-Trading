@@ -25,7 +25,7 @@ These are short descriptions in our own words, meant to help you choose. They do
 
 ## Discipline
 
-**The Daily Trading Coach, Brett Steenbarger.** Short lessons from a psychologist who works with professionals. Take from it: how to run a journal that changes your behaviour.
+**The Daily Trading Coach, Brett Steenbarger.** Short lessons from a psychologist who works with professionals. Take from it: how to run a journal that changes your behavior.
 
 **The New Trading for a Living, Alexander Elder.** Take from it: a cap on losses per trade and a second one per month.
 

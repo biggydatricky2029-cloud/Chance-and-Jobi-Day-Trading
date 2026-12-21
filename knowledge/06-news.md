@@ -31,7 +31,7 @@ Do not open a new trade in the few minutes before a major report. It is a coin f
 
 ## Beware news written to move a price
 
-- Paid promotion of tiny stocks, often labelled "sponsored" in small print
+- Paid promotion of tiny stocks, often labeled "sponsored" in small print
 - Social media screenshots with no original source
 - Chat groups that call out a coin to thousands of people at once: you are the exit
 

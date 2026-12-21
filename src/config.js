@@ -26,6 +26,11 @@ export const config = {
     // "free" = real-time prices from the IEX exchange plus the full market 15
     // minutes late. "paid" = Alpaca's Algo Trader Plus, full market in real time.
     plan: env('ALPACA_PLAN', 'free'),
+    // Alpaca allows 200 requests a minute on the free plan and far more on the paid one.
+    perSecond: num('ALPACA_REQUESTS_PER_SECOND', env('ALPACA_PLAN') === 'paid' ? 50 : 3),
+    // Only changed by the tests, which run against a stand-in.
+    dataUrl: env('ALPACA_DATA_URL', 'https://data.alpaca.markets'),
+    tradingUrl: env('ALPACA_TRADING_URL', 'https://paper-api.alpaca.markets'),
   },
 
   ai: {

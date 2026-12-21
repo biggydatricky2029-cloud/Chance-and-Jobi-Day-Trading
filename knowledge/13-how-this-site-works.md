@@ -34,4 +34,4 @@ Every idea shown is logged when it appears, including the ones marked skip, and 
 
 ## Sharing it
 
-This was built for a few people to use privately. Offering personalised trade recommendations to the public, especially for money, can require registering as an investment adviser. Talk to a securities lawyer before opening it up. The free data feeds are also licensed for personal use only.
+This was built for a few people to use privately. Offering personalized trade recommendations to the public, especially for money, can require registering as an investment adviser. Talk to a securities lawyer before opening it up. The free data feeds are also licensed for personal use only.

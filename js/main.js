@@ -1,0 +1,258 @@
+import { concepts, site } from './concepts.js';
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---------------------------------------------------------------- hero: a page you can turn and pull apart
+{
+  const stage = $('#stage');
+  const stack = $('#stack');
+  const pull = $('#pull');
+  const leads = $('#leads');
+  const LAYERS = ['structure', 'design', 'words', 'build'];
+  const tags = [...stage.querySelectorAll('.tag')];
+  stack.innerHTML = LAYERS.map((l) => `<div class="layer ${l}">${site('kite')}</div>`).join('');
+  const layers = [...stack.children];
+
+  const REST = { rx: 56, rz: -34 };
+  const now = { rx: 0, rz: 0, sep: 0 };
+  const goal = { ...REST, sep: +pull.value };
+  const lean = { x: 0, y: 0 };
+  let frame = 0;
+  let seen = true;
+
+  function paint() {
+    // Pulled fully together, the page also turns to face you.
+    const facing = clamp(now.sep / 35, 0, 1);
+    stack.style.setProperty('--rx', `${now.rx * facing}deg`);
+    stack.style.setProperty('--rz', `${now.rz * facing}deg`);
+    stack.style.setProperty('--sep', now.sep / 100);
+    stage.style.setProperty('--apart', facing);
+    label(facing);
+  }
+
+  /** Puts each layer's name beside its rightmost corner, joined by a line. */
+  function label(facing) {
+    const box = stage.getBoundingClientRect();
+    let d = '';
+    layers.forEach((layer, i) => {
+      const r = layer.getBoundingClientRect();
+      const a = ((now.rz * facing) * Math.PI) / 180;
+      const w = layer.offsetWidth;
+      const h = layer.offsetHeight;
+      // How far down its box the rightmost corner sits, for this rotation.
+      const corners = [[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]);
+      const ys = corners.map((c) => c[1]);
+      const right = corners.reduce((m, c) => (c[0] > m[0] ? c : m));
+      const y = r.top - box.top + ((right[1] - Math.min(...ys)) / (Math.max(...ys) - Math.min(...ys))) * r.height;
+      const x = r.right - box.left;
+      const tag = tags[i];
+      const tx = Math.min(x + 44, box.width - tag.offsetWidth - 12);
+      tag.style.transform = `translate(${tx}px, ${y - tag.offsetHeight / 2}px)`;
+      if (tx - 8 > x + 4) d += `M${x + 4} ${y}H${tx - 8}`;
+    });
+    leads.setAttribute('d', d);
+  }
+
+  function step() {
+    frame = 0;
+    const k = calm.matches ? 1 : 0.09;
+    const want = { rx: goal.rx + lean.y, rz: goal.rz + lean.x, sep: goal.sep };
+    let moving = false;
+    for (const key in now) {
+      const gap = want[key] - now[key];
+      if (Math.abs(gap) > 0.02) { now[key] += gap * k; moving = true; } else now[key] = want[key];
+    }
+    paint();
+    if (moving) wake();
+  }
+  const wake = () => { if (!frame && seen) frame = requestAnimationFrame(step); };
+
+  pull.addEventListener('input', () => { goal.sep = +pull.value; wake(); });
+  $('#reset').addEventListener('click', () => { Object.assign(goal, REST, { sep: 70 }); pull.value = 70; wake(); });
+
+  let grab = null;
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.panel') || e.button) return;
+    grab = { x: e.clientX, y: e.clientY, rx: goal.rx, rz: goal.rz };
+    lean.x = lean.y = 0;
+    stage.setPointerCapture(e.pointerId);
+    stage.classList.add('held');
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (grab) {
+      goal.rz = clamp(grab.rz + (e.clientX - grab.x) * 0.25, -80, 40);
+      if (e.pointerType === 'mouse') goal.rx = clamp(grab.rx - (e.clientY - grab.y) * 0.2, 8, 72);
+    } else if (e.pointerType === 'mouse' && !calm.matches) {
+      const b = stage.getBoundingClientRect();
+      lean.x = ((e.clientX - b.left) / b.width - 0.5) * 8;
+      lean.y = -((e.clientY - b.top) / b.height - 0.5) * 6;
+    }
+    wake();
+  });
+  for (const type of ['pointerup', 'pointercancel']) stage.addEventListener(type, () => { grab = null; stage.classList.remove('held'); });
+  stack.addEventListener('keydown', (e) => {
+    const turn = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key];
+    if (!turn) return;
+    e.preventDefault();
+    goal.rz = clamp(goal.rz + turn[0], -80, 40);
+    goal.rx = clamp(goal.rx + turn[1], 8, 72);
+    wake();
+  });
+
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(stage);
+  new ResizeObserver(() => paint()).observe(stage);
+  if (calm.matches) Object.assign(now, goal);
+  paint();
+  // Let the finished page register for a moment before it comes apart.
+  setTimeout(wake, calm.matches ? 0 : 700);
+  document.fonts?.ready.then(paint);
+}
+
+// ---------------------------------------------------------------- concept viewer: real pages at any width
+{
+  const bench = $('#bench');
+  const frame = $('#frame');
+  const view = $('#view');
+  const width = $('#width');
+  const read = $('#read');
+  const grip = $('#grip');
+  const PRESET = { phone: 390, tablet: 760, desktop: 1160 };
+  let scale = 1;
+
+  const room = () => bench.clientWidth;
+  function size() {
+    const w = +width.value;
+    // Phone pages are tall and desktop pages are wide.
+    const h = Math.round(700 - ((w - 340) / (1160 - 340)) * 60);
+    scale = Math.min(1, room() / w);
+    view.style.width = `${w}px`;
+    view.style.height = `${h}px`;
+    view.style.transform = `scale(${scale})`;
+    frame.style.width = `${w * scale}px`;
+    frame.style.height = `${h * scale}px`;
+    const kind = w < 560 ? 'phone' : w < 960 ? 'tablet' : 'desktop';
+    read.textContent = `${w} pixels wide, ${kind} layout`;
+    for (const b of document.querySelectorAll('[data-size]')) b.setAttribute('aria-pressed', String(PRESET[b.dataset.size] === w));
+  }
+  function show(id) {
+    const c = concepts[id];
+    view.innerHTML = site(id);
+    $('#work').style.setProperty('--tint', c.tint);
+    $('#c-name').textContent = c.name;
+    $('#c-what').textContent = c.what;
+    $('#c-note').textContent = c.note;
+    for (const b of document.querySelectorAll('[data-concept]')) b.setAttribute('aria-pressed', String(b.dataset.concept === id));
+  }
+
+  let glide = 0;
+  function glideTo(target) {
+    cancelAnimationFrame(glide);
+    if (calm.matches) { width.value = target; return size(); }
+    const from = +width.value;
+    const t0 = performance.now();
+    const tick = (t) => {
+      const p = clamp((t - t0) / 520, 0, 1);
+      width.value = Math.round(from + (target - from) * (1 - (1 - p) ** 3));
+      size();
+      if (p < 1) glide = requestAnimationFrame(tick);
+    };
+    glide = requestAnimationFrame(tick);
+  }
+
+  for (const b of document.querySelectorAll('[data-concept]')) b.addEventListener('click', () => show(b.dataset.concept));
+  for (const b of document.querySelectorAll('[data-size]')) b.addEventListener('click', () => glideTo(PRESET[b.dataset.size]));
+  width.addEventListener('input', () => { cancelAnimationFrame(glide); size(); });
+
+  let from = null;
+  grip.addEventListener('pointerdown', (e) => { cancelAnimationFrame(glide); from = { x: e.clientX, w: +width.value }; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => {
+    if (!from) return;
+    // The frame is centered, so its edge moves half as far as its width grows.
+    width.value = clamp(from.w + ((e.clientX - from.x) * 2) / scale, 340, 1160);
+    size();
+  });
+  for (const type of ['pointerup', 'pointercancel']) grip.addEventListener(type, () => { from = null; });
+
+  if (innerWidth < 700) width.value = PRESET.phone;
+  show('kite');
+  new ResizeObserver(size).observe(bench);
+}
+
+// ---------------------------------------------------------------- this page, measured
+addEventListener('load', () => setTimeout(() => {
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (!nav) return;
+  const own = performance.getEntriesByType('resource').filter((r) => new URL(r.name).origin === location.origin);
+  const bytes = [nav, ...own].reduce((sum, r) => sum + (r.encodedBodySize || 0), 0);
+  const ready = nav.loadEventEnd - nav.startTime;
+  if (!(ready > 0) || !bytes) return;
+  $('#m-ready').textContent = `${(ready / 1000).toFixed(ready < 1000 ? 2 : 1)} s`;
+  $('#m-size').textContent = `${Math.round(bytes / 1024)} KB`;
+  $('#m-files').textContent = String(own.length + 1);
+  $('#proof').hidden = false;
+}, 0));
+
+// ---------------------------------------------------------------- contact form
+{
+  const form = $('#brief');
+  const done = $('#done');
+  // Set one of these on the <form> in index.html. See README.md.
+  const { endpoint, email } = form.dataset;
+
+  const compose = () => {
+    const f = new FormData(form);
+    return [`Name: ${f.get('name')}`, `Email: ${f.get('email')}`, `Project: ${f.get('project')}`, `Timing: ${f.get('timing')}`, '', f.get('message')].join('\n');
+  };
+  function say(title, text, copy) {
+    $('h3', done).textContent = title;
+    $('p', done).textContent = text;
+    $('pre', done).textContent = copy ?? '';
+    $('pre', done).hidden = $('button', done).hidden = !copy;
+    done.hidden = false;
+    done.focus();
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = compose();
+    if (endpoint) {
+      const send = $('[type=submit]', form);
+      send.disabled = true;
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        say('Your message is sent', 'Thanks. We read every message and will reply by email.');
+      } catch {
+        say('That did not send', 'Check your connection and try again. Your message is below so you don\'t lose it.', text);
+      }
+      send.disabled = false;
+    } else if (email) {
+      location.href = `mailto:${email}?subject=${encodeURIComponent('New website project')}&body=${encodeURIComponent(text)}`;
+      say('Your email app should be open', `If it isn't, copy this and send it to ${email}.`, text);
+    } else {
+      say('This form is not connected yet', 'Nothing was sent. The site owner still needs to add a contact address. This is the message you would send:', text);
+    }
+  });
+  $('button', done).addEventListener('click', async (e) => {
+    try {
+      await navigator.clipboard.writeText($('pre', done).textContent);
+      e.target.textContent = 'Copied';
+    } catch {
+      getSelection().selectAllChildren($('pre', done));
+      e.target.textContent = 'Selected. Now copy it';
+    }
+    setTimeout(() => { e.target.textContent = 'Copy message'; }, 2500);
+  });
+}
+
+// ---------------------------------------------------------------- header
+{
+  const bar = $('#top');
+  new IntersectionObserver(([e]) => bar.classList.toggle('solid', !e.isIntersecting)).observe($('#sentinel'));
+  const menu = $('#menu');
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.hidePopover?.(); });
+  $('#year').textContent = new Date().getFullYear();
+}

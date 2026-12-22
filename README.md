@@ -12,12 +12,13 @@ npx serve .
 
 Then open the address it prints.
 
-## Connect the contact form
+## The contact form
 
-Until you do this, the form tells visitors that nothing was sent. Open `index.html`, find `<form id="brief"`, and fill in **one** of these:
+The form opens the visitor's own email app with a message to jcvantage@gmail.com filled in. The visitor still has to press send there.
 
-- `data-email="you@yourdomain.com"` opens the visitor's own email app with the message filled in. It is the quickest to set up, but the address is visible to everyone, including spammers.
-- `data-endpoint="https://..."` sends the message straight from the page. Use the address a form service such as Formspree gives you. Better for a live site.
+To send straight from the page instead, sign up with a form service such as Formspree, then open `index.html`, find `<form id="brief"` and paste the address it gives you into `data-endpoint="..."`. That also reaches people who have no email app set up.
+
+To change the email address, search `index.html` for `jcvantage@gmail.com`. It appears in the form and in the link beside it.
 
 ## Before you launch
 

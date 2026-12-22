@@ -160,6 +160,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 #contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 36px 6vw; align-items: start; position: relative; isolation: isolate; overflow: clip; padding-bottom: clamp(120px, 14vw, 200px); color: #fff; background: linear-gradient(var(--high), var(--mid) 58%, var(--low) 92%); }
 #contact .r4 { fill: var(--high); }
 .ask p { max-width: 28em; margin-top: 18px; font-size: 19px; }
+.ask a { font-weight: 620; text-underline-offset: 4px; overflow-wrap: anywhere; }
 form { display: grid; gap: 20px; padding: clamp(20px, 2.6vw, 36px); border-radius: 14px; background: var(--paper); color: var(--ink); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 form label, legend { font-weight: 600; font-size: 16px; }

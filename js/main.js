@@ -200,6 +200,7 @@ addEventListener('load', () => setTimeout(() => {
   const done = $('#done');
   // Set one of these on the <form> in index.html. See README.md.
   const { endpoint, email } = form.dataset;
+  if (email && !endpoint) $('[type=submit]', form).textContent = 'Continue in email';
 
   const compose = () => {
     const f = new FormData(form);
@@ -231,7 +232,7 @@ addEventListener('load', () => setTimeout(() => {
       send.disabled = false;
     } else if (email) {
       location.href = `mailto:${email}?subject=${encodeURIComponent('New website project')}&body=${encodeURIComponent(text)}`;
-      say('Your email app should be open', `If it isn't, copy this and send it to ${email}.`, text);
+      say('One more step: press send in your email app', `Your message is filled in and ready. If no email app opened, copy this and send it to ${email}.`, text);
     } else {
       say('This form is not connected yet', 'Nothing was sent. The site owner still needs to add a contact address. This is the message you would send:', text);
     }

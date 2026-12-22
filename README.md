@@ -41,6 +41,8 @@ The three concept sites (Kitewind, Small Hours, Plumb & Level) are made-up busin
 | `favicon.svg` | The logo mark |
 | `fonts/` | Mona Sans, free to use under the SIL Open Font License |
 
-## Put it online
+## How it goes online
 
-Upload the folder to any web host, or use GitHub Pages: in the repository's Settings, open Pages and choose the branch to publish.
+Vercel is connected to this repository and publishes every push to the main branch. The page, `robots.txt` and `sitemap.xml` name https://jcvantagex.com as the site's address, so change it in all three if the domain changes.
+
+`share.png` is the picture people see when the link is posted or texted. `404.html` is shown for links that do not exist.

@@ -12,7 +12,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const leads = $('#leads');
   const LAYERS = ['structure', 'design', 'words', 'build'];
   const tags = [...stage.querySelectorAll('.tag')];
-  stack.innerHTML = LAYERS.map((l) => `<div class="layer ${l}">${site('kite')}</div>`).join('');
+  stack.innerHTML = LAYERS.map((l) => `<div class="layer ${l}">${site('pizza')}</div>`).join('');
   const layers = [...stack.children];
 
   const REST = { rx: 56, rz: -34 };
@@ -139,7 +139,6 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
   function show(id) {
     const c = concepts[id];
     view.innerHTML = site(id);
-    $('#work').style.setProperty('--tint', c.tint);
     $('#c-name').textContent = c.name;
     $('#c-what').textContent = c.what;
     $('#c-note').textContent = c.note;
@@ -176,7 +175,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
   for (const type of ['pointerup', 'pointercancel']) grip.addEventListener(type, () => { from = null; });
 
   if (innerWidth < 700) width.value = PRESET.phone;
-  show('kite');
+  show('pizza');
   new ResizeObserver(size).observe(bench);
 }
 
@@ -204,7 +203,7 @@ addEventListener('load', () => setTimeout(() => {
 
   const compose = () => {
     const f = new FormData(form);
-    return [`Name: ${f.get('name')}`, `Email: ${f.get('email')}`, `Project: ${f.get('project')}`, `Timing: ${f.get('timing')}`, '', f.get('message')].join('\n');
+    return [`Name: ${f.get('name')}`, `Email: ${f.get('email')}`, `Restaurant: ${f.get('restaurant')}`, `Project: ${f.get('project')}`, `Timing: ${f.get('timing')}`, '', f.get('message')].join('\n');
   };
   function say(title, text, copy) {
     $('h3', done).textContent = title;
@@ -231,7 +230,7 @@ addEventListener('load', () => setTimeout(() => {
       }
       send.disabled = false;
     } else if (email) {
-      location.href = `mailto:${email}?subject=${encodeURIComponent('New website project')}&body=${encodeURIComponent(text)}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent(`Website for ${form.elements.restaurant.value}`)}&body=${encodeURIComponent(text)}`;
       say('One more step: press send in your email app', `Your message is filled in and ready. If no email app opened, copy this and send it to ${email}.`, text);
     } else {
       say('This form is not connected yet', 'Nothing was sent. The site owner still needs to add a contact address. This is the message you would send:', text);

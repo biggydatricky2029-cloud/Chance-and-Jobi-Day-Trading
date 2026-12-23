@@ -1,6 +1,6 @@
-# JCvantageX
+# JC VantageX
 
-The website for JCvantageX, a web design agency. Plain HTML, CSS and JavaScript: nothing to install, nothing to build.
+The website for JC VantageX, which makes websites for restaurants in 2 weeks. Plain HTML, CSS and JavaScript: nothing to install, nothing to build.
 
 ## Look at it on your computer
 
@@ -24,11 +24,11 @@ To change the email address, search `index.html` for `JCvantagex@gmail.com`. It 
 
 These lines are sensible starting points, not facts about your business. Change any that are not true:
 
-- **Services:** structure, design, words and build, including online stores
-- **Process:** about six weeks, and which week each step happens
+- **Services:** structure, design, words and build, including online ordering and table bookings
+- **Process:** 2 weeks from first call to launch, and which day each step happens. The 2-week promise is also in the headline, the questions and the contact section
 - **Questions:** a written price before work starts, who owns the site, and help after launch
 
-The three concept sites (Kitewind, Small Hours, Plumb & Level) are made-up businesses and the page says so. Swap in real projects as you finish them.
+The three concept sites (Nonna Volta, Small Hours, Slow Acre) are made-up restaurants and the page says so. Swap in real projects as you finish them.
 
 ## Where things are
 

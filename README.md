@@ -14,11 +14,11 @@ Then open the address it prints.
 
 ## The contact form
 
-The form opens the visitor's own email app with a message to JCvantagex@gmail.com filled in. The visitor still has to press send there.
+The form on the contact page sends through Formspree, which emails each inquiry to JCvantagex@gmail.com. Sign in at formspree.io to see past inquiries or change where they go.
 
-To send straight from the page instead, sign up with a form service such as Formspree, then open `contact/index.html`, find `<form id="brief"` and paste the address it gives you into `data-endpoint="..."`. That also reaches people who have no email app set up.
+To use a different form, open `contact/index.html`, find `<form id="brief"` and change the link in `data-endpoint="..."`. If you empty it, the form opens the visitor's own email app instead.
 
-To change the email address, search `contact/index.html` for `JCvantagex@gmail.com`. It appears in the form and in the link beside it.
+The address also appears as a link beside the form. To change it, search `contact/index.html` for `JCvantagex@gmail.com`.
 
 ## Before you launch
 

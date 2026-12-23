@@ -53,8 +53,8 @@
     <p>Tell us about your business and the website you're looking for.</p>
     <p>Prefer to write directly? <a href="mailto:JCvantagex@gmail.com">JCvantagex@gmail.com</a></p>
   </div>
-  <!-- data-email opens the visitor's email app. Fill in data-endpoint to send straight from the page instead. See README.md. -->
-  <form id="brief" data-email="JCvantagex@gmail.com" data-endpoint="">
+  <!-- data-endpoint sends the form through Formspree. Without it, data-email opens the visitor's email app instead. See README.md. -->
+  <form id="brief" data-email="JCvantagex@gmail.com" data-endpoint="https://formspree.io/f/mpprokkv">
     <h2>Business information</h2>
     <p class="hint">Fields marked * are required.</p>
     <p><label for="f-biz">Business name *</label><input id="f-biz" name="business" autocomplete="organization" placeholder="Enter your business name" required></p>

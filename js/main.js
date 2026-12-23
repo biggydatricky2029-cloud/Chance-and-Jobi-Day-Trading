@@ -225,13 +225,16 @@ if ($('#brief')) {
     if (endpoint) {
       const send = $('[type=submit]', form);
       send.disabled = true;
+      const body = new FormData(form);
+      body.set('features', body.getAll('features').join(', '));
+      body.set('_subject', `Project inquiry from ${body.get('business')}`);
       try {
-        const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body });
         if (!res.ok) throw new Error(res.status);
         form.reset();
         say('Your message is sent', 'Thanks. We read every message and will reply by email.');
       } catch {
-        say('That did not send', 'Check your connection and try again. Your message is below so you don\'t lose it.', text);
+        say('That did not send', `Check your connection and try again, or copy this and email it to ${email}.`, text);
       }
       send.disabled = false;
     } else if (email) {

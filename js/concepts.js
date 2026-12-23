@@ -1,78 +1,50 @@
-// Three concept restaurant websites. The restaurants are fictional. Each part is tagged with
+// Five concept websites. The businesses are fictional. Each part is tagged with
 // the layer it belongs to (design, words, build) so the hero can pull it apart.
 
+// Photos load from Unsplash, which allows free commercial use. To use your own,
+// put the file in a photos/ folder and return its path here instead.
+const photo = (id) => `<div class="art" data-l="design"><img src="https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1400&q=75" alt="" draggable="false" decoding="async"></div>`;
+
 const pizza = `
-<svg class="art" data-l="design" viewBox="0 0 800 520" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-  <path fill="#c4231b" d="M0 0h800v520H0z"/>
-  <path fill="#ad1a14" d="M800 0v520H300L800 20z"/>
-  <circle cx="604" cy="318" r="209" fill="#7d0f0b"/>
-  <circle cx="592" cy="300" r="203" fill="#e9a546"/><circle cx="588" cy="295" r="193" fill="#f6c36c"/>
-  <path fill="#6b3413" opacity=".75" d="M792 309Q795 313 794 318Q793 323 788 322Q783 320 778 319Q773 318 775 313Q777 308 780 306Q783 304 787 305Q790 306 792 309zM771 369Q773 372 772 377Q771 383 766 384Q760 386 756 381Q753 377 752 372Q751 367 756 365Q761 363 765 364Q769 365 771 369zM720 436Q722 441 720 445Q717 449 713 451Q708 453 705 449Q701 446 701 441Q702 437 705 432Q708 428 713 429Q719 431 720 436zM680 463Q683 467 681 472Q680 477 675 478Q669 479 666 475Q663 471 662 466Q660 461 665 460Q670 459 674 459Q678 459 680 463zM594 489Q596 491 594 493Q592 495 590 497Q587 499 584 497Q581 495 582 491Q582 488 584 485Q587 482 590 484Q593 486 594 489zM534 476Q538 479 535 483Q533 487 528 489Q523 491 519 488Q514 485 515 479Q517 474 520 471Q524 467 527 470Q531 472 534 476zM486 446Q490 450 487 456Q483 461 478 460Q473 460 469 457Q466 455 465 450Q464 445 469 444Q473 443 478 442Q482 442 486 446zM430 378Q431 380 431 383Q431 386 428 386Q425 385 423 384Q421 383 421 380Q420 377 422 375Q424 372 427 374Q430 376 430 378zM418 327Q420 332 418 337Q415 342 410 343Q405 345 402 341Q399 336 399 332Q399 328 402 326Q405 323 410 323Q415 322 418 327zM410 245Q412 247 411 250Q410 252 407 253Q404 253 402 252Q399 251 399 247Q399 244 402 243Q404 241 407 242Q409 243 410 245zM441 196Q444 199 443 203Q442 208 437 208Q433 208 430 206Q427 203 426 199Q426 195 429 192Q433 189 436 191Q439 194 441 196zM490 140Q494 144 491 149Q488 155 483 155Q477 155 473 152Q469 149 470 144Q471 140 474 135Q476 131 481 134Q485 137 490 140zM563 118Q564 120 563 123Q562 126 559 126Q557 126 555 124Q553 123 553 120Q552 118 555 116Q557 115 559 115Q562 115 563 118zM651 118Q653 124 650 128Q646 132 641 133Q637 135 633 132Q629 129 629 124Q629 119 633 116Q637 114 643 113Q649 112 651 118zM691 126Q693 129 691 132Q688 135 685 136Q682 136 679 135Q676 133 676 129Q676 125 679 122Q681 118 685 120Q689 123 691 126zM745 178Q747 184 743 188Q739 193 735 195Q730 198 727 193Q724 188 722 183Q720 178 725 173Q729 167 736 169Q743 171 745 178zM783 253Q784 255 783 258Q781 260 778 262Q775 264 772 262Q770 259 769 255Q768 251 772 250Q775 248 778 249Q781 250 783 253z"/>
-  <circle cx="592" cy="300" r="172" fill="#b5240f"/><circle cx="592" cy="300" r="166" fill="#dc4420"/>
-  <path fill="#ffe3a8" d="M666 309Q673 316 669 325Q665 334 657 339Q648 343 639 342Q630 340 624 333Q618 325 620 317Q622 308 626 301Q631 294 639 293Q648 292 654 297Q660 302 666 309zM594 344Q595 352 593 358Q591 364 585 367Q579 371 573 369Q566 368 561 364Q555 359 554 351Q553 343 559 337Q564 331 572 331Q580 331 586 334Q593 337 594 344zM559 278Q563 284 561 292Q559 300 551 302Q544 304 537 303Q530 302 524 297Q518 292 519 284Q519 276 525 272Q531 268 537 267Q544 266 549 269Q555 272 559 278zM625 243Q629 248 626 255Q623 261 617 264Q611 266 604 266Q598 266 594 260Q591 254 590 248Q589 241 593 236Q598 231 604 232Q611 232 616 235Q621 238 625 243zM721 304Q726 311 721 318Q717 325 710 331Q704 337 696 334Q688 331 683 325Q677 319 677 311Q677 303 684 298Q690 294 697 291Q703 288 709 293Q715 297 721 304zM672 382Q672 391 671 399Q670 407 662 410Q655 413 647 412Q639 411 632 405Q625 400 626 391Q627 382 632 375Q638 369 647 366Q655 364 664 368Q672 373 672 382zM580 395Q585 402 582 411Q579 420 570 422Q561 424 553 424Q545 424 538 418Q532 412 532 403Q532 393 540 388Q547 384 554 383Q561 381 569 384Q576 387 580 395zM517 238Q522 244 519 251Q517 258 510 259Q503 261 496 262Q489 263 486 256Q482 250 482 244Q482 237 485 231Q489 224 496 223Q504 223 508 228Q513 233 517 238zM594 187Q596 193 594 199Q593 205 587 208Q582 211 576 209Q571 206 565 203Q559 200 559 193Q560 186 564 180Q568 175 575 176Q581 177 586 180Q591 182 594 187zM691 214Q694 223 692 232Q689 241 680 243Q671 245 664 244Q656 242 649 237Q641 232 642 223Q643 214 650 209Q656 203 664 198Q673 193 681 199Q688 205 691 214zM743 359Q745 365 744 372Q743 378 737 381Q730 384 724 382Q718 381 714 376Q710 371 710 365Q711 359 714 354Q718 349 724 348Q730 346 736 350Q742 353 743 359zM672 430Q674 437 673 444Q671 451 665 457Q658 463 651 458Q643 454 637 450Q630 445 631 437Q632 429 637 423Q642 417 650 414Q658 412 664 417Q671 423 672 430zM567 438Q567 444 565 449Q563 455 559 459Q555 464 549 462Q543 459 539 455Q536 450 536 444Q536 439 539 433Q541 427 548 425Q555 424 560 428Q566 432 567 438zM461 278Q464 285 463 293Q463 302 455 304Q447 306 439 305Q432 304 428 298Q425 291 423 284Q422 277 427 271Q431 265 439 264Q447 262 453 267Q459 272 461 278zM507 186Q511 192 509 201Q507 209 499 213Q492 217 483 215Q475 214 469 208Q463 201 465 193Q466 185 471 179Q476 173 484 170Q492 166 498 173Q503 179 507 186zM600 144Q604 150 602 158Q600 167 593 171Q585 175 577 174Q568 172 564 165Q559 158 558 150Q557 142 563 136Q569 130 577 128Q585 127 591 132Q597 137 600 144zM697 172Q699 178 699 186Q699 194 691 198Q684 202 676 200Q668 198 663 192Q658 186 658 178Q658 170 664 166Q670 162 677 158Q684 155 690 160Q696 165 697 172zM760 255Q764 263 760 271Q757 279 749 284Q742 288 734 285Q727 281 722 276Q717 270 717 263Q716 256 720 248Q724 241 733 241Q741 241 749 244Q756 247 760 255z"/><path fill="#fff6df" d="M652 306Q651 311 650 315Q649 319 646 321Q642 324 637 324Q632 324 628 320Q625 316 626 311Q627 306 629 302Q632 297 637 296Q642 295 647 298Q652 301 652 306zM583 342Q585 347 582 350Q580 353 577 356Q574 359 570 358Q565 358 563 355Q560 351 560 347Q560 342 563 339Q566 337 570 336Q574 336 578 337Q582 338 583 342zM547 276Q549 279 548 283Q546 287 542 288Q538 289 534 290Q530 290 527 287Q524 284 524 279Q525 275 528 272Q531 270 535 269Q538 267 541 270Q544 272 547 276zM612 240Q613 243 612 246Q611 249 608 251Q606 254 603 252Q599 251 597 249Q595 247 595 244Q596 240 597 237Q598 234 602 234Q606 234 609 236Q611 237 612 240zM706 302Q706 306 706 310Q706 315 702 316Q697 317 693 317Q689 317 686 314Q683 310 683 306Q683 301 686 298Q689 295 694 294Q698 293 702 295Q705 297 706 302zM659 381Q660 386 659 390Q658 395 653 397Q649 399 644 399Q640 398 636 394Q633 391 633 386Q634 381 637 377Q640 374 644 373Q649 372 654 374Q659 376 659 381zM565 393Q565 397 564 401Q563 405 559 407Q556 409 551 409Q547 410 543 406Q540 402 540 397Q539 392 544 390Q548 387 552 385Q556 383 560 386Q564 388 565 393zM505 235Q506 239 505 242Q504 246 501 247Q498 249 494 248Q491 247 489 245Q486 242 486 238Q485 235 488 233Q491 231 495 229Q498 228 501 230Q504 232 505 235zM582 185Q583 188 583 191Q583 195 580 196Q576 197 573 196Q570 195 568 193Q565 191 565 188Q564 184 567 181Q569 178 573 179Q576 179 579 180Q581 182 582 185zM678 212Q679 218 676 222Q673 226 670 230Q666 234 662 231Q657 228 653 226Q648 223 649 218Q650 213 653 209Q657 206 661 205Q666 203 671 205Q676 207 678 212zM734 356Q735 360 733 364Q731 367 728 369Q725 371 722 370Q718 369 716 366Q713 364 714 360Q714 357 716 354Q718 351 721 351Q725 351 729 352Q732 352 734 356zM660 428Q662 432 661 436Q660 440 656 443Q652 446 648 444Q644 442 640 439Q636 437 637 432Q637 427 640 424Q643 420 647 420Q652 420 655 422Q659 424 660 428zM556 436Q557 439 556 442Q554 445 552 447Q549 449 546 448Q542 448 540 445Q539 442 538 439Q538 436 540 434Q543 431 546 430Q549 428 553 430Q556 432 556 436zM449 276Q451 280 449 283Q447 287 444 289Q441 291 437 290Q433 289 430 287Q427 284 428 280Q429 276 431 273Q433 271 437 269Q441 268 444 270Q448 272 449 276zM495 184Q497 187 495 192Q494 196 489 197Q485 198 481 199Q476 200 473 196Q470 192 470 188Q471 183 474 179Q477 176 481 175Q486 174 489 177Q492 180 495 184zM587 141Q588 145 587 149Q585 152 582 155Q579 157 575 156Q572 155 568 152Q564 150 564 146Q565 141 568 138Q570 134 575 133Q579 133 583 135Q587 137 587 141zM686 169Q686 173 685 177Q684 181 681 183Q678 186 674 185Q670 183 667 180Q663 178 663 173Q662 168 666 166Q670 163 674 162Q678 162 681 164Q685 165 686 169zM744 254Q745 258 743 262Q742 265 739 268Q736 270 731 270Q726 270 723 267Q720 263 720 258Q720 253 724 250Q727 247 731 246Q736 245 740 247Q743 250 744 254z"/>
-  <g transform="translate(602 326) rotate(168) scale(0.83)"><path fill="#2f7d32" d="M-30 0Q-8-24 32 0-8 24-30 0z"/><path fill="#46a049" d="M-30 0Q-8-24 32 0z"/></g><g transform="translate(664 344) rotate(322) scale(0.85)"><path fill="#2f7d32" d="M-30 0Q-8-24 32 0-8 24-30 0z"/><path fill="#46a049" d="M-30 0Q-8-24 32 0z"/></g><g transform="translate(513 261) rotate(352) scale(1.03)"><path fill="#2f7d32" d="M-30 0Q-8-24 32 0-8 24-30 0z"/><path fill="#46a049" d="M-30 0Q-8-24 32 0z"/></g><g transform="translate(615 223) rotate(6) scale(0.91)"><path fill="#2f7d32" d="M-30 0Q-8-24 32 0-8 24-30 0z"/><path fill="#46a049" d="M-30 0Q-8-24 32 0z"/></g><g transform="translate(726 303) rotate(295) scale(1.04)"><path fill="#2f7d32" d="M-30 0Q-8-24 32 0-8 24-30 0z"/><path fill="#46a049" d="M-30 0Q-8-24 32 0z"/></g><g transform="translate(607 427) rotate(162) scale(0.87)"><path fill="#2f7d32" d="M-30 0Q-8-24 32 0-8 24-30 0z"/><path fill="#46a049" d="M-30 0Q-8-24 32 0z"/></g><g transform="translate(498 202) rotate(76) scale(1.04)"><path fill="#2f7d32" d="M-30 0Q-8-24 32 0-8 24-30 0z"/><path fill="#46a049" d="M-30 0Q-8-24 32 0z"/></g><g transform="translate(683 210) rotate(76) scale(0.95)"><path fill="#2f7d32" d="M-30 0Q-8-24 32 0-8 24-30 0z"/><path fill="#46a049" d="M-30 0Q-8-24 32 0z"/></g><g transform="translate(590 170) rotate(51) scale(0.93)"><path fill="#2f7d32" d="M-30 0Q-8-24 32 0-8 24-30 0z"/><path fill="#46a049" d="M-30 0Q-8-24 32 0z"/></g>
-  <path d="M592 300L415 206M592 300L533 108M592 300L686 123M592 300L784 241M592 300L769 394M592 300L651 492" stroke="#8c1c0c" stroke-width="3" opacity=".55"/>
-  <path fill="#7d0f0b" d="M592 300L495 482A206 206 0 0 1 395 360z"/>
-  <g transform="translate(-42 34) rotate(3 592 300)">
-    <path fill="#5e0a07" d="M600 312L505 491A203 203 0 0 1 406 371z"/>
-    <path fill="#e9a546" d="M592 300L497 479A203 203 0 0 1 398 359z"/><path fill="#b5240f" d="M592 300L511 452A172 172 0 0 1 428 350z"/><path fill="#dc4420" d="M592 300L514 447A166 166 0 0 1 433 349z"/>
-    <path fill="#ffe3a8" d="M526 386Q530 394 525 400Q519 406 514 412Q509 417 501 415Q494 413 487 407Q481 402 482 394Q483 386 489 381Q495 376 502 373Q509 369 515 374Q521 379 526 386zM546 341Q546 347 544 351Q543 356 539 359Q535 363 530 362Q525 361 521 357Q518 352 519 347Q519 342 522 338Q525 334 530 333Q535 332 541 334Q546 336 546 341zM467 368Q468 371 468 376Q468 380 464 382Q460 385 456 383Q453 381 449 378Q445 376 445 372Q446 367 448 363Q451 360 455 360Q460 360 463 362Q467 364 467 368z"/><path fill="#fff6df" d="M513 385Q514 390 514 395Q513 400 508 402Q503 404 499 402Q494 401 491 398Q488 394 488 390Q488 385 492 382Q495 379 499 378Q503 378 508 379Q512 380 513 385zM538 341Q539 344 538 348Q538 351 535 352Q531 353 528 353Q525 352 522 350Q520 348 520 344Q521 341 523 338Q525 336 528 334Q531 333 535 335Q538 337 538 341z"/>
-    <g transform="translate(504 356) rotate(70) scale(0.70)"><path fill="#2f7d32" d="M-30 0Q-8-24 32 0-8 24-30 0z"/><path fill="#46a049" d="M-30 0Q-8-24 32 0z"/></g>
-  </g>
-</svg>
+${photo('1579751626657-72bc17010498')}
 <header><b data-l="words">Nonna Volta</b><i data-l="words">Menu</i><i data-l="words">Hours</i><i data-l="words">Find us</i><u data-l="build">Order</u></header>
 <div class="ttl" data-l="words">Ninety seconds in the fire</div>
 <p data-l="words">Wood-fired pizza, dough rested two days, and a table by the oven if you're quick.</p>
 <div class="card" data-l="build"><span>Tables for two</span><strong>Tonight, Friday</strong><div><u>6:15</u><u>7:30</u><u>8:45</u><u>Later</u></div></div>`;
 
 const noodle = `
-<svg class="art" data-l="design" viewBox="0 0 520 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs>
-    <radialGradient id="n-glow"><stop stop-color="#ff8a4c"/><stop offset="1" stop-color="#7a1230" stop-opacity="0"/></radialGradient>
-    <linearGradient id="n-bowl" x2="1"><stop stop-color="#ff5a45"/><stop offset="1" stop-color="#b3182c"/></linearGradient>
-  </defs>
-  <path fill="#5c0f2a" d="M0 0h520v520H0z"/>
-  <circle cx="250" cy="190" r="260" fill="url(#n-glow)"/>
-  <path fill="#3a081b" d="M0 408h520v112H0z"/>
-  <path fill="#25040f" d="M118 440h330l-60 20H160z"/>
-  <path fill="url(#n-bowl)" d="M60 262h400q-6 138-128 176H188Q66 400 60 262z"/>
-  <path fill="#8f1024" d="M320 438h12q122-38 128-176h-46q-8 128-94 176z"/>
-  <ellipse cx="260" cy="262" rx="200" ry="52" fill="#ffd9c2"/>
-  <ellipse cx="260" cy="266" rx="180" ry="42" fill="#c8551d"/>
-  <g fill="none" stroke="#ffe0a1" stroke-width="9" stroke-linecap="round"><path d="M112 262q50-30 104-6t96-8M128 278q56-22 110 0t92-4M160 292q48-14 92 0t76-6"/></g>
-  <ellipse cx="352" cy="256" rx="46" ry="21" fill="#fff8ec"/><ellipse cx="354" cy="256" rx="22" ry="11" fill="#ff9a1f"/>
-  <g fill="#7cc46a"><ellipse cx="210" cy="244" rx="12" ry="5"/><ellipse cx="238" cy="252" rx="11" ry="5"/><ellipse cx="190" cy="258" rx="10" ry="4"/></g>
-  <path fill="#f3b66b" d="M286 250 470 40l12 8-180 210zM310 254 498 62l11 9-184 190z"/>
-  <g fill="none" stroke="#ffe7dc" stroke-width="10" stroke-linecap="round" opacity=".55"><path d="M150 196q-26-34 0-66t0-70M214 180q-26-34 0-66t0-70"/></g>
-</svg>
+${photo('1638866281450-3933540af86a')}
 <header><b data-l="words">Small Hours</b><i data-l="words">Menu</i><i data-l="words">Find us</i><u data-l="build">Order</u></header>
 <div class="say"><span class="open" data-l="build">Kitchen open until 3 am</span>
 <div class="ttl" data-l="words">Noodles, long after dinner</div>
-<ul data-l="words"><li>Chili beef broth<s>$16</s></li><li>Miso corn butter<s>$14</s></li><li>Cold sesame<s>$13</s></li></ul></div>`;
+<ul data-l="words"><li>Pork belly ramen<s>$16</s></li><li>Miso corn butter<s>$14</s></li><li>Cold sesame<s>$13</s></li></ul></div>`;
 
 const bbq = `
+${photo('1623174025518-b49000fb653d')}
 <header><b data-l="words">Slow Acre</b><i data-l="words">Menu</i><i data-l="words">Catering</i><i data-l="words">Hours</i><u data-l="build">Order ahead</u></header>
 <div class="ttl" data-l="words">Smoked all night, gone by two</div>
 <p data-l="words">Oak-smoked brisket, ribs and sausage by the half pound. Doors open at 11, Wednesday to Sunday.</p>
-<svg class="art" data-l="design" viewBox="-150 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <circle cx="720" cy="170" r="104" fill="#ffe08a"/>
-  <path fill="#f09a1e" d="M-150 236q160-50 330-30t330 4 300-18 240 24v184H-150z"/>
-  <path fill="#d9691a" d="M-150 276q220-34 460-14t740-14v152H-150z"/>
-  <path fill="#8c2c10" d="M-150 282h1200v118H-150z"/><path fill="#6f200a" d="M240 282h560l70 26H300z"/><g transform="translate(0 -30)"><g fill="#fff3d2"><circle cx="286" cy="104" r="17"/><circle cx="258" cy="92" r="22"/><circle cx="222" cy="98" r="19"/><circle cx="188" cy="86" r="24"/><circle cx="148" cy="94" r="20"/><circle cx="108" cy="84" r="23"/><circle cx="66" cy="94" r="18"/><circle cx="32" cy="88" r="13"/><path d="M308 128q0-16-14-26l12-10q18 14 18 36z"/></g>
-  <path fill="#1d0b07" d="M300 134h30v48h-30z"/><path fill="#3f1b11" d="M292 126h46v12h-46z"/>
-  <path fill="#2a100a" d="M310 164h316q34 0 34 52t-34 52H310q-34 0-34-52t34-52z"/>
-  <path fill="#47201a" d="M310 164h316q30 0 33 40H277q3-40 33-40z"/>
-  <path fill="#ffbf2f" d="M428 184h84v8h-84z"/><circle cx="560" cy="188" r="12" fill="#fff3d2"/><path stroke="#b5300f" stroke-width="3" d="m560 188 7-7"/>
-  <path fill="#1d0b07" d="M640 208h104v84H640z"/><path fill="#ff7a1a" d="M662 228h60v44h-60z"/><path fill="#ffd34d" d="M672 272q-4-20 10-32 2 12 10 14 2-10 8-16 14 16 10 34z"/>
-  <path fill="#1d0b07" d="M318 262h14v52h-14zM604 262h14v52h-14z"/><circle cx="325" cy="300" r="24" fill="#1d0b07"/><circle cx="325" cy="300" r="13" fill="#b5300f"/><circle cx="611" cy="300" r="24" fill="#1d0b07"/><circle cx="611" cy="300" r="13" fill="#b5300f"/>
-  <circle cx="842" cy="293" r="17" fill="#6d3415"/><circle cx="842" cy="293" r="12" fill="#e0a05a"/><circle cx="842" cy="293" r="6" fill="none" stroke="#a5662c" stroke-width="2"/><circle cx="878" cy="293" r="17" fill="#6d3415"/><circle cx="878" cy="293" r="12" fill="#e0a05a"/><circle cx="878" cy="293" r="6" fill="none" stroke="#a5662c" stroke-width="2"/><circle cx="914" cy="293" r="17" fill="#6d3415"/><circle cx="914" cy="293" r="12" fill="#e0a05a"/><circle cx="914" cy="293" r="6" fill="none" stroke="#a5662c" stroke-width="2"/><circle cx="950" cy="293" r="17" fill="#6d3415"/><circle cx="950" cy="293" r="12" fill="#e0a05a"/><circle cx="950" cy="293" r="6" fill="none" stroke="#a5662c" stroke-width="2"/><circle cx="860" cy="262" r="17" fill="#6d3415"/><circle cx="860" cy="262" r="12" fill="#e0a05a"/><circle cx="860" cy="262" r="6" fill="none" stroke="#a5662c" stroke-width="2"/><circle cx="896" cy="262" r="17" fill="#6d3415"/><circle cx="896" cy="262" r="12" fill="#e0a05a"/><circle cx="896" cy="262" r="6" fill="none" stroke="#a5662c" stroke-width="2"/><circle cx="932" cy="262" r="17" fill="#6d3415"/><circle cx="932" cy="262" r="12" fill="#e0a05a"/><circle cx="932" cy="262" r="6" fill="none" stroke="#a5662c" stroke-width="2"/><circle cx="878" cy="231" r="17" fill="#6d3415"/><circle cx="878" cy="231" r="12" fill="#e0a05a"/><circle cx="878" cy="231" r="6" fill="none" stroke="#a5662c" stroke-width="2"/><circle cx="914" cy="231" r="17" fill="#6d3415"/><circle cx="914" cy="231" r="12" fill="#e0a05a"/><circle cx="914" cy="231" r="6" fill="none" stroke="#a5662c" stroke-width="2"/>
-  <g fill="#1d0b07"><path d="M60 200h10v112H60zM150 200h10v112h-10z"/><path d="M30 176h160v52H30z"/></g><path fill="#fff3d2" d="M38 184h144v36H38z"/><path fill="#b5300f" d="M52 196h72v5H52zM52 207h50v5H52zM142 192h26v20h-26z"/></g>
-</svg>
 <div class="bar" data-l="build"><span>Brisket, 12 lb left</span><span>Ribs, 9 racks left</span><span class="out">Sausage, sold out</span><u>Hold mine</u></div>`;
+
+const house = `
+<header><b data-l="words">Plumb &amp; Level</b><i data-l="words">Projects</i><i data-l="words">How we work</i><i data-l="words">Costs</i><u data-l="build">Get a price</u></header>
+<div class="ttl" data-l="words">The house you have, made right</div>
+<p data-l="words">Kitchens, extensions and whole-home renovations, by one crew from drawings to final paint.</p>
+${photo('1649083048428-3d8ed23a3ce0')}
+<div class="bar" data-l="build"><span>Kitchen</span><span>Extension</span><span>Whole home</span><u>See typical costs</u></div>`;
+
+const barber = `
+${photo('1792523227995-9ac04cf1d94d')}
+<header><b data-l="words">Ninth Chair</b><i data-l="words">Services</i><i data-l="words">Barbers</i><i data-l="words">Visit</i><u data-l="build">Book</u></header>
+<div class="say"><div class="ttl" data-l="words">A sharper cut, on your schedule</div>
+<p data-l="words">Cuts, fades and hot-towel shaves. Walk in, or save your chair in a few taps.</p>
+<div class="card" data-l="build"><span>Next open chair</span><strong>Today, 2:40 pm</strong><u>Reserve it</u></div></div>`;
 
 export const concepts = {
   pizza: { name: 'Nonna Volta', what: 'a wood-fired pizzeria', html: pizza, note: 'Friday tables fill up fast, so tonight\'s open times are on the first screen, one tap from booked.' },
+  house: { name: 'Plumb & Level', what: 'a home renovation company', html: house, note: 'Renovating is a big decision. The page leads with a finished room and a direct way to look up costs.' },
   noodle: { name: 'Small Hours', what: 'a late-night noodle bar', html: noodle, note: 'People look this up late, on a phone, hungry. It opens with what\'s cooking and how long the kitchen is on.' },
+  barber: { name: 'Ninth Chair', what: 'a barbershop', html: barber, note: 'Most visitors want one thing: the next open slot. It is the first thing they see, with one button to take it.' },
   bbq: { name: 'Slow Acre', what: 'a barbecue smokehouse', html: bbq, note: 'When the brisket is gone, it\'s gone. The page shows what is left in the pit, so nobody drives over for nothing.' },
 };
 

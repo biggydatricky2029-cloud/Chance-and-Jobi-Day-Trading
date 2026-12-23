@@ -1,6 +1,6 @@
 # JC VantageX
 
-The website for JC VantageX, which makes websites for restaurants in 2 weeks. Plain HTML, CSS and JavaScript: nothing to install, nothing to build.
+The website for JC VantageX, which designs and builds websites for any business in 2 weeks. Plain HTML, CSS and JavaScript: nothing to install, nothing to build.
 
 ## Look at it on your computer
 
@@ -24,11 +24,11 @@ To change the email address, search `index.html` for `JCvantagex@gmail.com`. It 
 
 These lines are sensible starting points, not facts about your business. Change any that are not true:
 
-- **Services:** structure, design, words and build, including online ordering and table bookings
+- **Services:** architecture, visual design, content strategy and engineering, including online stores and bookings
 - **Process:** 2 weeks from first call to launch, and which day each step happens. The 2-week promise is also in the headline, the questions and the contact section
 - **Questions:** a written price before work starts, who owns the site, and help after launch
 
-The three concept sites (Nonna Volta, Small Hours, Slow Acre) are made-up restaurants and the page says so. Swap in real projects as you finish them.
+The five concept sites (Nonna Volta, Plumb & Level, Small Hours, Ninth Chair, Slow Acre) are made-up businesses and the page says so. Their photos load from Unsplash, which allows free commercial use; `js/concepts.js` says how to use your own instead. Swap in real projects as you finish them.
 
 ## Where things are
 
@@ -36,7 +36,7 @@ The three concept sites (Nonna Volta, Small Hours, Slow Acre) are made-up restau
 | --- | --- |
 | `index.html` | All the text on the page |
 | `css/style.css` | Colors, type and layout. The main colors are at the top |
-| `js/concepts.js` | The three concept sites |
+| `js/concepts.js` | The five concept sites and their photos |
 | `js/main.js` | The 3D page, the resizable viewer, the form |
 | `favicon.svg` | The logo mark |
 | `fonts/` | Mona Sans, free to use under the SIL Open Font License |

@@ -203,7 +203,7 @@ addEventListener('load', () => setTimeout(() => {
 
   const compose = () => {
     const f = new FormData(form);
-    return [`Name: ${f.get('name')}`, `Email: ${f.get('email')}`, `Restaurant: ${f.get('restaurant')}`, `Project: ${f.get('project')}`, `Timing: ${f.get('timing')}`, '', f.get('message')].join('\n');
+    return [`Name: ${f.get('name')}`, `Email: ${f.get('email')}`, `Business: ${f.get('business')}`, `Project: ${f.get('project')}`, `Timing: ${f.get('timing')}`, '', f.get('message')].join('\n');
   };
   function say(title, text, copy) {
     $('h3', done).textContent = title;
@@ -230,7 +230,7 @@ addEventListener('load', () => setTimeout(() => {
       }
       send.disabled = false;
     } else if (email) {
-      location.href = `mailto:${email}?subject=${encodeURIComponent(`Website for ${form.elements.restaurant.value}`)}&body=${encodeURIComponent(text)}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent(`Website for ${form.elements.business.value}`)}&body=${encodeURIComponent(text)}`;
       say('One more step: press send in your email app', `Your message is filled in and ready. If no email app opened, copy this and send it to ${email}.`, text);
     } else {
       say('This form is not connected yet', 'Nothing was sent. The site owner still needs to add a contact address. This is the message you would send:', text);

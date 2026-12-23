@@ -214,6 +214,7 @@ footer small { margin-left: auto; font-size: 16px; }
 .pizza .card u:last-child { background: #f7d9cf; color: #7d1410; }
 
 .noodle .pg { background: #101116; color: #fff; }
+.noodle .art, .barber .art { mask-image: linear-gradient(90deg, #0000 1%, #000 12%); }
 .noodle .art { inset: 0 0 0 auto; width: 62cqi; }
 .noodle .art img { object-position: 50% 50%; }
 .noodle .art::after { background: linear-gradient(90deg, #101116 4%, #10111600 44%), linear-gradient(#101116e0, #10111600 28%); }
@@ -262,13 +263,14 @@ footer small { margin-left: auto; font-size: 16px; }
   .pg header { font-size: 1.9cqi; } .pg .bar { font-size: 1.9cqi; }
   .pizza p, .bbq p, .barber p { font-size: 2.2cqi; } .pizza p { width: 35cqi; } .bbq p { width: 58cqi; } .barber p { width: 38cqi; }
   .pizza .card, .barber .card { font-size: 2cqi; } .pizza .ttl { font-size: 7.6cqi; }
-  .noodle .open { font-size: 1.9cqi; } .noodle ul { font-size: 2.3cqi; } .noodle .ttl { font-size: 6.4cqi; } .noodle .say { width: 48cqi; }
+  .noodle .open { font-size: 1.9cqi; } .noodle ul { font-size: 2.3cqi; } .noodle .ttl { font-size: 5.6cqi; } .noodle .say { width: 40cqi; } .noodle .art { width: 58cqi; }
   .bbq .ttl { width: 90cqi; font-size: 7.6cqi; } .barber .ttl { font-size: 6.4cqi; } .barber .say { width: 47cqi; }
   .house .ttl { width: 90cqi; font-size: 7cqi; } .house p { position: relative; right: auto; top: auto; margin-top: 2cqi; font-size: 2.2cqi; width: 64cqi; } .house .art { height: 58%; }
 }
 /* Phone and small-tablet layout. The hero copies are excluded: they are a scaled picture of the desktop page. */
 @container (max-width: 699.9px) {
   #view .pg { padding: 20px; }
+  #view .noodle .art, #view .barber .art { mask-image: linear-gradient(#000 70%, #0000 98%); }
   #view .pg header { font-size: 15px; gap: 16px; } #view .pg header i { display: none; }
   #view .pg p { position: relative; right: auto; top: auto; width: auto; max-width: 23em; margin-top: 12px; font-size: 16px; }
   #view .pg .card { padding: 16px; border-radius: 12px; font-size: 15px; }
@@ -276,7 +278,7 @@ footer small { margin-left: auto; font-size: 16px; }
   #view .pizza .art::after { background: linear-gradient(#120b08e6, #120b0899 42%, #120b0800 66%); } #view .pizza .art img { object-position: 72% 50%; }
   #view .pizza .ttl { width: auto; margin-top: 24px; font-size: clamp(48px, 14cqi, 78px); }
   #view .pizza .card { left: 20px; right: 20px; bottom: 20px; } #view .pizza .card div { gap: 8px; margin-top: 10px; } #view .pizza .card u { flex: 1; padding: .7em .2em; text-align: center; }
-  #view .noodle .art { inset: 0 0 auto; width: 100%; height: 56%; } #view .noodle .art::after { background: linear-gradient(#101116c0, #10111600 34%, #10111600 62%, #101116); }
+  #view .noodle .art { inset: 40px 0 auto; width: 100%; height: 50%; } #view .noodle .art::after { background: linear-gradient(#101116c0, #10111600 34%, #10111600 62%, #101116); }
   #view .noodle .say { position: absolute; left: 20px; right: 20px; bottom: 16px; width: auto; margin: 0; }
   #view .noodle .open { font-size: 15px; } #view .noodle .ttl { margin-top: 12px; font-size: clamp(32px, 8.6cqi, 46px); } #view .noodle ul { margin-top: 14px; font-size: 17px; }
   #view .bbq .ttl { width: auto; margin-top: 28px; font-size: clamp(36px, 10.4cqi, 58px); }

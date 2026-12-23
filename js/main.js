@@ -5,7 +5,7 @@ const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 // ---------------------------------------------------------------- hero: a page you can turn and pull apart
-{
+if ($('#stage')) {
   const stage = $('#stage');
   const stack = $('#stack');
   const pull = $('#pull');
@@ -111,7 +111,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 }
 
 // ---------------------------------------------------------------- concept viewer: real pages at any width
-{
+if ($('#bench')) {
   const bench = $('#bench');
   const frame = $('#frame');
   const view = $('#view');
@@ -180,7 +180,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 }
 
 // ---------------------------------------------------------------- this page, measured
-addEventListener('load', () => setTimeout(() => {
+if ($('#proof')) addEventListener('load', () => setTimeout(() => {
   const nav = performance.getEntriesByType('navigation')[0];
   if (!nav) return;
   const own = performance.getEntriesByType('resource').filter((r) => new URL(r.name).origin === location.origin);
@@ -194,10 +194,10 @@ addEventListener('load', () => setTimeout(() => {
 }, 0));
 
 // ---------------------------------------------------------------- contact form
-{
+if ($('#brief')) {
   const form = $('#brief');
   const done = $('#done');
-  // Set one of these on the <form> in index.html. See README.md.
+  // Set one of these on the <form> in contact/index.html. See README.md.
   const { endpoint, email } = form.dataset;
   if (email && !endpoint) $('[type=submit]', form).textContent = 'Continue in email';
 

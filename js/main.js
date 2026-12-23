@@ -203,7 +203,12 @@ if ($('#brief')) {
 
   const compose = () => {
     const f = new FormData(form);
-    return [`Name: ${f.get('name')}`, `Email: ${f.get('email')}`, `Business: ${f.get('business')}`, `Project: ${f.get('project')}`, `Timing: ${f.get('timing')}`, '', f.get('message')].join('\n');
+    const line = (label, value) => `${label}: ${value || 'Not given'}`;
+    return [
+      line('Business name', f.get('business')), line("Owner's name", f.get('name')), line('Email', f.get('email')), line('Phone', f.get('phone')), '',
+      line('Type of business', f.get('type')), line('Current website', f.get('website')), line('Features', f.getAll('features').join(', ')), line('Budget', f.get('budget')), '',
+      line('Additional details', f.get('message')),
+    ].join('\n');
   };
   function say(title, text, copy) {
     $('h3', done).textContent = title;

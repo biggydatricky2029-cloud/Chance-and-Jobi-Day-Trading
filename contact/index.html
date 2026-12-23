@@ -49,26 +49,55 @@
 <section class="band" id="contact">
   <svg class="giant" viewBox="211 374 850 303" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M526 374H624V520Q624 562 598 592L553 638Q513 677 462 677H211L306 592H438Q478 590 505 560Q526 537 526 512Z"/><path class="x" d="M1061 374H775Q729 374 696 406L641 462V573L744 466Q758 452 779 452H980ZM718 527 636 611 667 642Q702 677 750 677H976L1059 597H777Q748 597 731 574Q718 556 718 540Z"/></svg>
   <div class="ask">
-    <h1>Tell us about your business</h1>
+    <h1>Project inquiry</h1>
+    <p>Tell us about your business and the website you're looking for.</p>
     <p>Prefer to write directly? <a href="mailto:JCvantagex@gmail.com">JCvantagex@gmail.com</a></p>
   </div>
   <!-- data-email opens the visitor's email app. Fill in data-endpoint to send straight from the page instead. See README.md. -->
   <form id="brief" data-email="JCvantagex@gmail.com" data-endpoint="">
+    <h2>Business information</h2>
+    <p class="hint">Fields marked * are required.</p>
+    <p><label for="f-biz">Business name *</label><input id="f-biz" name="business" autocomplete="organization" placeholder="Enter your business name" required></p>
+    <p><label for="f-name">Owner's name *</label><input id="f-name" name="name" autocomplete="name" placeholder="Enter your name" required></p>
     <div class="two">
-      <p><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></p>
-      <p><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></p>
+      <p><label for="f-email">Email address *</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></p>
+      <p><label for="f-phone">Phone number (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(512) 555-0123"></p>
     </div>
-    <p><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization" required></p>
+    <h2 class="next">About your project</h2>
+    <p><label for="f-type">Type of business</label>
+      <select id="f-type" name="type"><option value="">Choose one</option><option>Restaurant</option><option>Retail store</option><option>Salon or barbershop</option><option>Home services</option><option>Health and fitness</option><option>Professional services</option><option>Other</option></select></p>
     <fieldset>
-      <legend>What do you need?</legend>
-      <label><input type="radio" id="p-new" name="project" value="New website" checked><span>New website</span></label>
-      <label><input type="radio" id="p-re" name="project" value="Redesign"><span>Redesign</span></label>
-      <label><input type="radio" id="p-shop" name="project" value="Online store"><span>Online store</span></label>
-      <label><input type="radio" id="p-ns" name="project" value="Not sure yet"><span>Not sure yet</span></label>
+      <legend>Do you currently have a website?</legend>
+      <div>
+        <label><input type="radio" name="website" value="No, I need a new website" checked> No, I need a new website</label>
+        <label><input type="radio" name="website" value="Yes, I want a redesign"> Yes, I want a redesign</label>
+        <label><input type="radio" name="website" value="Yes, I want improvements"> Yes, I want improvements</label>
+      </div>
     </fieldset>
-    <p><label for="f-when">When do you need it?</label>
-      <select id="f-when" name="timing"><option>As soon as possible</option><option>Within a month</option><option>In one to three months</option><option>No fixed date</option></select></p>
-    <p><label for="f-msg">Things we should know about the company</label><textarea id="f-msg" name="message" rows="4"></textarea></p>
+    <fieldset>
+      <legend>What features would you like?</legend>
+      <div class="pair">
+        <label><input type="checkbox" name="features" value="Contact form"> Contact form</label>
+        <label><input type="checkbox" name="features" value="Online booking"> Online booking</label>
+        <label><input type="checkbox" name="features" value="Online ordering"> Online ordering</label>
+        <label><input type="checkbox" name="features" value="Photo gallery"> Photo gallery</label>
+        <label><input type="checkbox" name="features" value="Services and pricing"> Services and pricing</label>
+        <label><input type="checkbox" name="features" value="Menu"> Menu</label>
+        <label><input type="checkbox" name="features" value="Mobile-friendly design"> Mobile-friendly design</label>
+        <label><input type="checkbox" name="features" value="Customer reviews"> Customer reviews</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Approximate budget</legend>
+      <div class="pair">
+        <label><input type="radio" name="budget" value="Under $300"> Under $300</label>
+        <label><input type="radio" name="budget" value="$300–$500"> $300–$500</label>
+        <label><input type="radio" name="budget" value="$500–$1,000"> $500–$1,000</label>
+        <label><input type="radio" name="budget" value="$1,000+"> $1,000+</label>
+        <label><input type="radio" name="budget" value="Not sure yet"> Not sure yet</label>
+      </div>
+    </fieldset>
+    <p><label for="f-msg">Additional details</label><textarea id="f-msg" name="message" rows="5" placeholder="Tell us about your vision for your website..."></textarea></p>
     <button class="btn" type="submit">Send message</button>
   </form>
   <div id="done" tabindex="-1" role="status" hidden><h3></h3><p></p><pre></pre><button type="button">Copy message</button></div>

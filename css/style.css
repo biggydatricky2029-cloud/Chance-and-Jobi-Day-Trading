@@ -195,7 +195,8 @@ footer small { margin-left: auto; font-size: 16px; }
 
 .pg .art { overflow: hidden; }
 .pg .art img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.pg .art::after { content: ""; position: absolute; inset: 0; }
+.pg .art::after { content: ""; position: absolute; inset: -1px; }
+.layer .pg .art::after { opacity: .45; }
 .pg .bar { position: absolute; left: 4cqi; right: 4cqi; bottom: 2.6cqi; display: flex; align-items: center; gap: 1cqi; padding: 1cqi; border-radius: 1cqi; background: #fff; font-size: 1.5cqi; font-weight: 600; }
 .pg .bar span { flex: 1; padding: .8em 1em; border-radius: .5em; }
 
@@ -215,7 +216,7 @@ footer small { margin-left: auto; font-size: 16px; }
 .noodle .pg { background: #101116; color: #fff; }
 .noodle .art { inset: 0 0 0 auto; width: 62cqi; }
 .noodle .art img { object-position: 50% 50%; }
-.noodle .art::after { background: linear-gradient(90deg, #101116, #10111600 42%), linear-gradient(#101116b0, #10111600 24%); }
+.noodle .art::after { background: linear-gradient(90deg, #101116 4%, #10111600 44%), linear-gradient(#101116e0, #10111600 28%); }
 .noodle header u { background: #ffc33d; color: #2b1a00; }
 .noodle .say { position: relative; width: 40cqi; margin-top: 7cqi; }
 .noodle .open { display: inline-block; padding: .5em 1em; border-radius: 2em; background: #ffc33d; color: #2b1a00; font-size: 1.4cqi; font-weight: 680; }
@@ -248,7 +249,7 @@ footer small { margin-left: auto; font-size: 16px; }
 .barber .pg { background: #111319; color: #fff; }
 .barber .art { inset: 0 0 0 auto; width: 66cqi; }
 .barber .art img { object-position: 30% 60%; }
-.barber .art::after { background: linear-gradient(90deg, #111319, #11131900 40%), linear-gradient(#111319b0, #11131900 24%); }
+.barber .art::after { background: linear-gradient(90deg, #111319 4%, #11131900 42%), linear-gradient(#111319f2, #111319c0 14%, #11131900 32%); }
 .barber header u { background: #d8b25a; color: #1d1504; }
 .barber .say { position: relative; width: 40cqi; margin-top: 6cqi; }
 .barber .ttl { font-size: 5.4cqi; font-weight: 640; line-height: 1; letter-spacing: -.035em; }

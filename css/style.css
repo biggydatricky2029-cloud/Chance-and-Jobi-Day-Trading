@@ -73,9 +73,26 @@ button, summary { cursor: pointer; }
 .layer:nth-child(1) { --k: 0; } .layer:nth-child(2) { --k: 1; } .layer:nth-child(3) { --k: 2; } .layer:nth-child(4) { --k: 3; }
 .layer .site [data-l] { visibility: hidden; }
 .layer.design .site [data-l="design"], .layer.words .site [data-l="words"], .layer.build .site [data-l="build"] { visibility: visible; }
-.layer.structure { background: #fff linear-gradient(90deg, #0078ff14 50%, #0000 50%) 0 0 / 12.5% 100%; box-shadow: 0 0 0 1px #0078ff; }
-.layer.structure .site [data-l]:not(.art) { visibility: visible; color: #0000 !important; background: #0078ff1a !important; box-shadow: none !important; outline: 1.5px dashed #0078ff; border-color: #0000 !important; }
+/* Architecture: a blueprint of the page above it. */
+.layer.structure { --rule: #ffffff1f; background: linear-gradient(var(--rule) 1px, #0000 1px) 0 0 / 100% 3.846%, linear-gradient(90deg, var(--rule) 1px, #0000 1px) 0 0 / 2.5% 100%, #0a3fb0; box-shadow: 0 0 0 1.5px #fff; }
+.layer.structure .site [data-l]:not(.art) { visibility: visible; color: #0000 !important; background: #ffffff1c !important; box-shadow: none !important; outline: 1.5px dashed #ffffffd0; border-color: #0000 !important; }
 .layer.structure .site [data-l] * { visibility: hidden; }
+.layer.structure :is(.ttl, .card)::after { position: absolute; left: .7em; bottom: .45em; color: #fff; font: 600 2.4cqi/1 "Mona Sans", sans-serif; letter-spacing: 0; }
+.layer.structure .ttl { position: relative; }
+.layer.structure .ttl::after { content: "Headline"; }
+.layer.structure .card::after { content: "Booking form"; }
+.plan-art { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.plan-art text { fill: #fff; stroke: none; font-size: 40px; font-weight: 650; text-anchor: middle; }
+.plan-art .rule { stroke-width: 3; opacity: .75; }
+.plan-art .ghost { opacity: .45; }
+.plan-art .chip { fill: #0a3fb0; stroke: none; }
+.plan-art .node { fill: #06297a; }
+.plan-art .bar { stroke-width: 10; opacity: .6; }
+.plan-art .flow { stroke-width: 7; stroke-dasharray: 2 14; animation: flow 1.1s linear infinite; }
+.plan-art .end .node { fill: #fff; }
+.plan-art .end text { fill: #06297a; }
+.plan-art .tick { stroke: var(--brand); stroke-width: 14; }
+@keyframes flow { to { stroke-dashoffset: -16; } }
 .layer.words::before, .layer.build::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid #fff; background: #ffffff2b; opacity: var(--apart, 0); }
 .layer.build::before { background: #ffffff0d; }
 .leads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: var(--apart, 0); }
@@ -351,6 +368,7 @@ footer small { margin-left: auto; font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .plan-art .flow { animation: none; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }

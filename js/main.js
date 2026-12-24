@@ -12,7 +12,17 @@ if ($('#stage')) {
   const leads = $('#leads');
   const LAYERS = ['structure', 'design', 'words', 'build'];
   const tags = [...stage.querySelectorAll('.tag')];
-  stack.innerHTML = LAYERS.map((l) => `<div class="layer ${l}">${site('pizza')}</div>`).join('');
+  // The architecture layer is drawn as a blueprint: rulers, the photo's place, and the path a guest takes.
+  const ticks = (n, at) => Array.from({ length: n }, (_, i) => at((i + 1) * 20, (i + 1) % 5 ? 12 : 26)).join('');
+  const PATH = ['Home', 'Menu', 'Book', 'Booked'];
+  const plan = `<svg class="plan-art" viewBox="0 0 1600 1040" aria-hidden="true">
+    <path class="rule" d="${ticks(79, (x, l) => `M${x} 1040v-${l}`)}${ticks(51, (y, l) => `M0 ${y}h${l}M1600 ${y}h-${l}`)}"/>
+    <path class="ghost" d="M800 150H1536V690H800ZM800 150L1536 690M1536 150L800 690"/>
+    <rect class="chip" x="1078" y="388" width="180" height="64" rx="10"/><text x="1168" y="433">Photo</text>
+    <path class="flow" d="${[0, 1, 2].map((i) => `M${836 + i * 238} 870h44`).join('')}"/>
+    ${PATH.map((t, i) => `<g class="${i === 3 ? 'end' : ''}" transform="translate(${640 + i * 238} 770)"><rect class="node" width="186" height="200" rx="14"/><text x="93" y="172">${t}</text>${i === 3 ? '<path class="tick" d="M62 74l24 24 42-46"/>' : ['<path class="bar" d="M26 38h134M26 72h90M26 106h54"/>', '<path class="bar" d="M26 38h134M26 72h134M26 106h134"/>', '<path class="bar" d="M26 44h36M75 44h36M124 44h36M26 98h134"/>'][i]}</g>`).join('')}
+  </svg>`;
+  stack.innerHTML = LAYERS.map((l) => `<div class="layer ${l}">${l === 'structure' ? plan : ''}${site('pizza')}</div>`).join('');
   const layers = [...stack.children];
 
   const REST = { rx: 56, rz: -34 };

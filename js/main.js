@@ -272,5 +272,14 @@ if ($('#brief')) {
   new IntersectionObserver(([e]) => bar.classList.toggle('solid', !e.isIntersecting)).observe($('#sentinel'));
   const menu = $('#menu');
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.hidePopover?.(); });
+  // Safari before 17 and Firefox before 125 have no popovers, so open and close the menu by hand.
+  if (!('popover' in HTMLElement.prototype)) {
+    const burger = $('.burger');
+    const set = (open) => { menu.hidden = !open; burger.setAttribute('aria-expanded', String(open)); };
+    set(false);
+    burger.addEventListener('click', () => set(menu.hidden));
+    document.addEventListener('click', (e) => { if (!menu.hidden && !e.target.closest('#menu, .burger')) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); burger.focus(); } });
+  }
   $('#year').textContent = new Date().getFullYear();
 }

@@ -56,6 +56,7 @@ button, summary { cursor: pointer; }
 .burger { display: none; width: 44px; height: 44px; padding: 10px; border: 0; background: none; }
 .burger svg { display: block; stroke: currentColor; stroke-width: 2; }
 #menu { position: fixed; inset: 72px 12px auto 12px; width: auto; margin: 0; border: 0; border-radius: 12px; padding: 10px; background: var(--raise); color: var(--ink); box-shadow: 0 18px 50px #000a; }
+#menu[hidden] { display: none; }
 #menu a { display: block; padding: 13px 14px; font-size: 19px; font-weight: 560; text-decoration: none; border-radius: 8px; }
 #menu a:last-child { background: var(--blue); color: #fff; margin-top: 6px; }
 
@@ -108,8 +109,8 @@ button, summary { cursor: pointer; }
 .giant .x { fill: var(--brand); }
 
 input[type="range"] { appearance: none; -webkit-appearance: none; width: 100%; height: 28px; margin: 0; background: none; cursor: pointer; }
-input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: color-mix(in srgb, currentColor 30%, transparent); }
-input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: color-mix(in srgb, currentColor 30%, transparent); }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: #8a94a8; background: color-mix(in srgb, currentColor 30%, transparent); }
+input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: #8a94a8; background: color-mix(in srgb, currentColor 30%, transparent); }
 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 50%; border: 3px solid var(--paper); background: var(--brand); box-shadow: 0 0 0 1.5px var(--ink); }
 input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--paper); background: var(--brand); box-shadow: 0 0 0 1.5px var(--ink); }
 
@@ -253,7 +254,7 @@ footer small { margin-left: auto; font-size: 16px; }
 .pizza .card u:last-child { background: #f7d9cf; color: #7d1410; }
 
 .noodle .pg { background: #101116; color: #fff; }
-.noodle .art, .barber .art { mask-image: linear-gradient(90deg, #0000 1%, #000 12%); }
+.noodle .art, .barber .art { -webkit-mask-image: linear-gradient(90deg, #0000 1%, #000 12%); mask-image: linear-gradient(90deg, #0000 1%, #000 12%); }
 .noodle .art { inset: 0 0 0 auto; width: 62cqi; }
 .noodle .art img { object-position: 50% 50%; }
 .noodle .art::after { background: linear-gradient(90deg, #101116 4%, #10111600 44%), linear-gradient(#101116e0, #10111600 28%); }
@@ -309,7 +310,7 @@ footer small { margin-left: auto; font-size: 16px; }
 /* Phone and small-tablet layout. The hero copies are excluded: they are a scaled picture of the desktop page. */
 @container (max-width: 699.9px) {
   #view .pg { padding: 20px; }
-  #view .noodle .art, #view .barber .art { mask-image: linear-gradient(#000 70%, #0000 98%); }
+  #view .noodle .art, #view .barber .art { -webkit-mask-image: linear-gradient(#000 70%, #0000 98%); mask-image: linear-gradient(#000 70%, #0000 98%); }
   #view .pg header { font-size: 15px; gap: 16px; } #view .pg header i { display: none; }
   #view .pg p { position: relative; right: auto; top: auto; width: auto; max-width: 23em; margin-top: 12px; font-size: 16px; }
   #view .pg .card { padding: 16px; border-radius: 12px; font-size: 15px; }

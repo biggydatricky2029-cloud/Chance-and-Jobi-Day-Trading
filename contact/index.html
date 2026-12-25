@@ -64,6 +64,37 @@
       <p><label for="f-email">Email address *</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></p>
       <p><label for="f-phone">Phone number (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(512) 555-0123"></p>
     </div>
+    <h2 class="next">Choose your plan</h2>
+    <p class="hint">Each plan is a one-time payment to design and build your website.</p>
+    <fieldset>
+      <legend class="sr">Website plan</legend>
+      <div class="plans">
+        <div class="plan">
+          <label><input type="radio" name="plan" value="Starter Website, $250 one-time" aria-describedby="plan-starter"> <b>Starter Website</b><span><strong>$250</strong> one-time</span></label>
+          <ul id="plan-starter"><li>One-page professional website</li><li>Mobile-friendly design</li><li>Your contact information</li><li>Basic contact form</li></ul>
+        </div>
+        <div class="plan">
+          <label><input type="radio" name="plan" value="Professional Website, $399 one-time" aria-describedby="plan-pro"> <b>Professional Website</b><span><strong>$399</strong> one-time</span></label>
+          <ul id="plan-pro"><li>Two to three pages</li><li>Custom design</li><li>Mobile-friendly layout</li><li>Contact forms</li><li>Social media integration</li></ul>
+        </div>
+        <div class="plan">
+          <label><input type="radio" name="plan" value="Premium Website, $499 one-time" aria-describedby="plan-premium"> <b>Premium Website</b><span><strong>$499</strong> one-time</span></label>
+          <ul id="plan-premium"><li>Five pages</li><li>Advanced custom design</li><li>Photo gallery</li><li>Advanced forms or booking integration</li><li>SEO setup to help customers find you</li><li>More room for customization</li></ul>
+        </div>
+        <div class="plan"><label><input type="radio" name="plan" value="Not sure yet, please recommend one"> <b>Not sure yet</b><span>We'll recommend one</span></label></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Monthly services</legend>
+      <div class="plans">
+        <div class="plan set"><p><b>Website care</b><span><strong>$30</strong> per month</span></p><p>Included with every website. We keep your site current by updating your menu, hours, photos and other details whenever you ask.</p></div>
+        <div class="plan">
+          <label><input type="checkbox" name="seo" value="Yes, $100 per month" aria-describedby="seo-about"> <b>Monthly SEO</b><span><strong>$100</strong> per month</span></label>
+          <p id="seo-about">Optional. Ongoing work to help your business appear higher in local search results.</p>
+        </div>
+      </div>
+      <details><summary>What is SEO?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>SEO stands for search engine optimization. It helps your business show up when people nearby search for what you offer. If you own a restaurant, that could be someone searching "food near me".</p></details>
+    </fieldset>
     <h2 class="next">About your project</h2>
     <p><label for="f-type">Type of business</label>
       <select id="f-type" name="type"><option value="">Choose one</option><option>Restaurant</option><option>Retail store</option><option>Salon or barbershop</option><option>Home services</option><option>Health and fitness</option><option>Professional services</option><option>Other</option></select></p>
@@ -86,16 +117,6 @@
         <label><input type="checkbox" name="features" value="Menu"> Menu</label>
         <label><input type="checkbox" name="features" value="Mobile-friendly design"> Mobile-friendly design</label>
         <label><input type="checkbox" name="features" value="Customer reviews"> Customer reviews</label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Approximate budget</legend>
-      <div class="pair">
-        <label><input type="radio" name="budget" value="Under $300"> Under $300</label>
-        <label><input type="radio" name="budget" value="$300–$500"> $300–$500</label>
-        <label><input type="radio" name="budget" value="$500–$1,000"> $500–$1,000</label>
-        <label><input type="radio" name="budget" value="$1,000+"> $1,000+</label>
-        <label><input type="radio" name="budget" value="Not sure yet"> Not sure yet</label>
       </div>
     </fieldset>
     <p><label for="f-msg">Additional details</label><textarea id="f-msg" name="message" rows="5" placeholder="Tell us about your vision for your website..."></textarea></p>

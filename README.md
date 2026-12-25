@@ -25,7 +25,8 @@ The address also appears as a link beside the form. To change it, search `contac
 These lines are sensible starting points, not facts about your business. Change any that are not true:
 
 - **Services:** architecture, visual design, content strategy and engineering, including online stores and bookings
-- **Questions:** a written price and dates before work starts, who owns the site, and help after launch
+- **Prices:** the plans and monthly fees are on the contact page, and again in the cost and ownership answers on the questions page. Change them in both places
+- **Questions:** written dates before work starts, who owns the site, and help after launch
 
 The five concept sites (Nonna Volta, Plumb & Level, Small Hours, Ninth Chair, Slow Acre) are made-up businesses and the page says so. Their photos load from Unsplash, which allows free commercial use; `js/concepts.js` says how to use your own instead. Swap in real projects as you finish them.
 

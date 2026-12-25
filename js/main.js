@@ -190,11 +190,14 @@ if ($('#bench')) {
 }
 
 // ---------------------------------------------------------------- this page, measured
-if ($('#proof')) addEventListener('load', () => setTimeout(() => {
+if ($('#proof')) addEventListener('load', () => setTimeout(async () => {
   const nav = performance.getEntriesByType('navigation')[0];
   if (!nav) return;
   const own = performance.getEntriesByType('resource').filter((r) => new URL(r.name).origin === location.origin);
-  const bytes = [nav, ...own].reduce((sum, r) => sum + (r.encodedBodySize || 0), 0);
+  // Safari reports 0 for files it already has saved, so measure the saved copy instead.
+  const size = async (r) => r.encodedBodySize || (await (await fetch(r.name, { cache: 'force-cache' })).arrayBuffer()).byteLength;
+  const sizes = await Promise.all([nav, ...own].map(size)).catch(() => []);
+  const bytes = sizes.reduce((sum, n) => sum + n, 0);
   const ready = nav.loadEventEnd - nav.startTime;
   if (!(ready > 0) || !bytes) return;
   $('#m-ready').textContent = `${(ready / 1000).toFixed(ready < 1000 ? 2 : 1)} s`;

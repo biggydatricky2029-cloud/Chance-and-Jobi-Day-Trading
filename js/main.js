@@ -219,7 +219,7 @@ if ($('#brief')) {
     const line = (label, value) => `${label}: ${value || 'Not given'}`;
     return [
       line('Business name', f.get('business')), line("Owner's name", f.get('name')), line('Email', f.get('email')), line('Phone', f.get('phone')), '',
-      line('Plan', f.get('plan')), 'Website care: Included, $30 per month', line('Monthly SEO', f.get('seo') || 'No'), '',
+      line('Plan', f.get('plan')), line('Monthly service', f.get('monthly')), '',
       line('Type of business', f.get('type')), line('Current website', f.get('website')), line('Features', f.getAll('features').join(', ')), '',
       line('Additional details', f.get('message')),
     ].join('\n');
@@ -242,7 +242,6 @@ if ($('#brief')) {
       const body = new FormData(form);
       body.set('features', body.getAll('features').join(', '));
       if (!body.has('plan')) body.set('plan', 'Not given');
-      if (!body.has('seo')) body.set('seo', 'No');
       body.set('_subject', `Project inquiry from ${body.get('business')}`);
       try {
         const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body });

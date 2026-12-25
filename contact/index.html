@@ -85,12 +85,15 @@
       </div>
     </fieldset>
     <fieldset>
-      <legend>Monthly services</legend>
+      <legend>Choose your monthly service</legend>
       <div class="plans">
-        <div class="plan set"><p><b>Website care</b><span><strong>$30</strong> per month</span></p><p>Included with every website. We keep your site current by updating your menu, hours, photos and other details whenever you ask.</p></div>
         <div class="plan">
-          <label><input type="checkbox" name="seo" value="Yes, $100 per month" aria-describedby="seo-about"> <b>Monthly SEO</b><span><strong>$100</strong> per month</span></label>
-          <p id="seo-about">Optional. Ongoing work to help your business appear higher in local search results.</p>
+          <label><input type="radio" name="monthly" value="Website care, $30 per month" aria-describedby="care-about" checked> <b>Website care</b><span><strong>$30</strong> per month</span></label>
+          <p id="care-about">We keep your site current by updating your menu, hours, photos and other details whenever you ask.</p>
+        </div>
+        <div class="plan">
+          <label><input type="radio" name="monthly" value="Website care and SEO, $100 per month" aria-describedby="seo-about"> <b>Website care + SEO</b><span><strong>$100</strong> per month</span></label>
+          <p id="seo-about">Everything in website care, plus ongoing work to help your business appear higher in local search results.</p>
         </div>
       </div>
       <details><summary>What is SEO?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>SEO stands for search engine optimization. It helps your business show up when people nearby search for what you offer. If you own a restaurant, that could be someone searching "food near me".</p></details>
